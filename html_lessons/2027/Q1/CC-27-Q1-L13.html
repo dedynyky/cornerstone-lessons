@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb347">
+<meta name="description" content="Lesson 13: Family Fiascoes. Q1 2027 interactive study page for teens. Works offline on any phone.">
+<title>Lesson 13 · Family Fiascoes</title>
+<style>
+  :root {
+    --navy: #0b1026;
+    --violet: #2a1b6e;
+    --gold: #ffd166;
+    --accent: #7cf5ff;
+    --text: #f4f6ff;
+    --muted: #b9bfd9;
+    --card: rgba(255, 255, 255, 0.07);
+    --line: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(165deg, var(--navy) 0%, var(--violet) 100%) fixed;
+    min-height: 100vh;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  header.top {
+    position: sticky; top: 0; z-index: 5;
+    padding: 14px 16px 10px;
+    background: rgba(11, 16, 38, 0.85);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  header h1 { margin: 2px 0 8px; font-size: 22px; line-height: 1.2; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line);
+  }
+  .pill.gold { color: var(--gold); }
+  .bar { height: 6px; margin-top: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+  #progressFill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.6s ease; }
+
+  main { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; padding: 14px 14px 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade 0.35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .panel h2 { font-size: 24px; margin: 8px 2px 4px; }
+  .panel h3 { font-size: 18px; margin: 22px 2px 10px; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 2px 12px; }
+  .stack { display: grid; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-bottom: 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .stack > .card { margin-bottom: 0; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--navy); background: var(--accent); padding: 3px 9px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .card h3 { margin-top: 0; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  blockquote { margin: 6px 0; font-size: 17px; line-height: 1.5; font-style: italic; }
+  cite { display: block; font-size: 14px; color: var(--gold); font-style: normal; font-weight: 600; margin-top: 4px; }
+  p { line-height: 1.55; }
+  .stmt { font-size: 17px; font-weight: 600; margin: 0 0 12px; line-height: 1.4; }
+
+  /* Hero and images */
+  figure.art { margin: 0 0 14px; }
+  figure.art svg { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .tw { animation: twinkle 3s ease-in-out infinite; }
+  .flow { stroke-dasharray: 10 8; animation: flow 1.6s linear infinite; }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes flow { to { stroke-dashoffset: -36; } }
+  @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+  /* Buttons and inputs */
+  .btn {
+    display: inline-block; min-height: 44px; padding: 11px 18px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), #ff9f7a); color: #1b1026;
+    font: 700 16px system-ui, sans-serif; cursor: pointer; text-decoration: none; text-align: center;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 12px 0; }
+  textarea {
+    width: 100%; margin: 8px 0; padding: 12px; border-radius: 14px; resize: vertical;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line);
+    font: 16px system-ui, sans-serif; /* 16px stops iOS zoom */
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  select {
+    width: 100%; min-height: 44px; padding: 10px; border-radius: 14px; margin: 8px 0;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line); font: 16px system-ui, sans-serif;
+  }
+  .opts { display: grid; gap: 8px; margin: 10px 0; }
+  .opt {
+    width: 100%; min-height: 44px; padding: 12px 14px; text-align: left; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--text);
+    font: 16px system-ui, sans-serif; cursor: pointer;
+  }
+  .opt.on { border-color: var(--gold); background: rgba(255, 209, 102, 0.15); }
+  .opt.ok { border-color: #5ef0a0; background: rgba(94, 240, 160, 0.16); }
+  .opt.bad { border-color: #ff7a8a; background: rgba(255, 122, 138, 0.16); }
+  .opt:disabled { cursor: default; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg-btn {
+    min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06); color: var(--text); font: 600 15px system-ui, sans-serif; cursor: pointer;
+  }
+  .seg-btn.on { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+  .why { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: rgba(124, 245, 255, 0.08); border-radius: 10px; }
+  .why p { margin: 4px 0 0; font-size: 15px; }
+
+  /* Story details */
+  details.beat, details.punch {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  }
+  details summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: " +"; color: var(--gold); }
+  details[open] summary::after { content: " –"; }
+  details p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .ref { display: block; font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+  .did-know { border-color: rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.07); }
+  .saved { font-size: 13px; color: #5ef0a0; min-height: 18px; margin: 0; }
+
+  /* Challenges */
+  .hint { margin-top: 10px; padding: 12px 14px; border-left: 4px solid var(--gold); background: rgba(255, 209, 102, 0.1); border-radius: 12px; }
+  .hint p { margin: 6px 0; }
+  .hint .ask { color: var(--muted); font-size: 15px; }
+  .locked {
+    margin: 10px 0 0; padding: 12px; text-align: center; font-size: 14px; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: 12px;
+  }
+  .scenario { font-size: 16px; margin: 0 0 4px; }
+  .challenge .btn { width: 100%; margin-top: 4px; }
+
+  /* Quiz and flashcards */
+  .feedback { padding: 10px 12px; border-radius: 12px; font-size: 15px; }
+  .feedback.good { background: rgba(94, 240, 160, 0.14); }
+  .feedback.miss { background: rgba(255, 122, 138, 0.14); }
+  .flashcard { perspective: 1000px; cursor: pointer; margin-bottom: 4px; }
+  .flash-inner { position: relative; min-height: 190px; transition: transform 0.55s; transform-style: preserve-3d; }
+  .flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 20px; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    font-size: 17px; line-height: 1.45; border: 1px solid var(--line);
+  }
+  .front { background: linear-gradient(135deg, #3d2a86, #1b1450); font-size: 22px; font-weight: 800; color: var(--gold); }
+  .back { background: linear-gradient(135deg, #0f6b7a, #1b1450); transform: rotateY(180deg); }
+
+  /* Journal and poster */
+  .plan-item strong { display: block; margin-bottom: 4px; }
+  #posterWrap { margin-top: 12px; }
+  #posterCanvas { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto 12px; border-radius: 16px; border: 1px solid var(--line); }
+  #posterWrap .btn { display: block; width: 100%; }
+  #notesOut { font-size: 14px; }
+
+  /* Bottom tab bar */
+  nav.tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(11, 16, 38, 0.94); border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .tab {
+    flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: transparent;
+    color: var(--muted); font: 700 12px system-ui, sans-serif; cursor: pointer;
+  }
+  .tab.active { color: var(--navy); background: var(--gold); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 20;
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: 0.3s;
+    background: var(--gold); color: #1b1026; font-weight: 800; padding: 10px 18px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  .field { display: block; margin: 10px 0; font-size: 15px; color: var(--muted); }
+  .field input {
+    display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 10px 12px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line); font: 16px system-ui, sans-serif;
+  }
+  .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .id-card { border-color: rgba(124, 245, 255, 0.45); }
+  .export-tools .btn { width: 100%; margin-top: 10px; }
+
+  :root { --accent: #ffb347; }
+  body { background: linear-gradient(165deg, #1b1033 0%, #3d1f4f 55%, #7a3b2e 100%) fixed; }
+  </style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<noscript><p style="padding:20px">This page needs JavaScript turned on.</p></noscript>
+
+<header class="top">
+  <span class="kicker">Real Solid Stories · Q1 2027 · Lesson 13</span> <a href="../../../index.html" style="color:var(--gold)">← Back to home</a>
+  <h1>Family Fiascoes</h1>
+  <div class="stats">
+    <span class="pill" id="levelPill">Explorer</span>
+    <span class="pill gold" id="xpPill">0 XP</span>
+    <span class="pill" id="progressPill">0% done</span>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="progressFill"></span></div>
+</header>
+
+<main>
+
+  <!-- START -->
+  <section class="panel active" id="tab-start" aria-label="Start">
+    <div class="card id-card">
+      <span class="tag">Who is studying?</span>
+      <p class="muted" style="margin-top:0">Type your name so your answers can be collected. Everything saves on this device.</p>
+      <label class="field" for="studentName">Name
+        <input id="studentName" type="text" maxlength="60" autocomplete="name" placeholder="Your first and last name">
+      </label>
+      <label class="field" for="studentGroup">Group or class (optional)
+        <input id="studentGroup" type="text" maxlength="60" placeholder="For example: Youth Sabbath School, Room 4">
+      </label>
+      <p class="saved" id="idSaved"></p>
+    </div>
+
+    <figure class="art">
+<svg viewBox="0 0 400 240" role="img" aria-label="Jacob and family camped under a starry sky near a tent"><style>@keyframes tw{from{opacity:.25}to{opacity:1}}@keyframes sway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}.tw{animation:tw 1.8s infinite alternate}.sw{transform-origin:200px 200px;animation:sway 3s infinite alternate ease-in-out}</style><rect width="400" height="240" fill="#1b1033"/><circle cx="330" cy="50" r="22" fill="#ffe7a3"/><circle class="tw" cx="60" cy="40" r="2.5" fill="#fff"/><circle class="tw" cx="120" cy="25" r="2" fill="#fff"/><circle class="tw" cx="200" cy="30" r="2.5" fill="#fff"/><circle class="tw" cx="260" cy="70" r="2" fill="#fff"/><circle class="tw" cx="30" cy="90" r="2" fill="#fff"/><path d="M0 190 Q100 150 200 180 T400 170 L400 240 L0 240Z" fill="#5b2d4a"/><g class="sw"><path d="M140 190 L200 110 L260 190Z" fill="#ff8a5b"/><path d="M200 110 L200 190" stroke="#ffd166" stroke-width="3"/></g><circle cx="165" cy="170" r="9" fill="#ffd6a5"/><rect x="159" y="179" width="12" height="18" rx="4" fill="#3a86ff"/><circle cx="235" cy="172" r="8" fill="#ffd6a5"/><rect x="230" y="180" width="10" height="16" rx="4" fill="#06d6a0"/><circle cx="92" cy="174" r="7" fill="#ffd6a5"/><rect x="88" y="181" width="8" height="14" rx="3" fill="#ef476f"/></svg>
+<figcaption>Jacob's family camps under the stars. Even a mixed-up family sleeps under the same sky.</figcaption>
+</figure>
+
+    <div class="card">
+      <span class="tag">Big question</span>
+      <h2 style="margin:4px 0 8px;font-size:22px">Can a family this messed up still be somewhere God can reach?</h2>
+      <p>Jacob's family is a total mess: favorites, jealousy, revenge, and grief all show up in one story. This lesson shows you that a messy family is not the end of God's plan. You will look at the real drama in Genesis and see what it teaches about peace, choices, and your own relationships.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Key text</span>
+      <blockquote>And God said to him, 'I am God Almighty; be fruitful and increase in number. . . . The land I gave to Abraham and Isaac I also give to you, and I will give this land to your descendants after you.'</blockquote>
+      <cite>Genesis 35:11, 12, NIV</cite>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Today's mission</h3>
+      <ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li>Spot the family drama in Jacob's story and rank it from worst to least bad.</li>
+        <li>Find one principle from the story that applies to your own home or friend group.</li>
+        <li>Be a peacemaker at least once this week and tell someone you are praying for them.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="tag">Quote</span>
+      <blockquote id="quoteText"></blockquote>
+      <cite id="quoteSrc"></cite>
+      <div class="row">
+        <button class="btn ghost" id="quoteBtn" type="button">Another quote</button>
+        <button class="btn ghost" id="shareBtn" type="button" hidden>Share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="panel" id="tab-story" aria-label="Story">
+    <h2>The Story</h2>
+    <p class="muted">Jacob's family had more drama than any reality show. Tap each beat and see what went wrong.</p>
+    <figure class="art">
+<svg viewBox="0 0 400 220" role="img" aria-label="A striped robe above a dry cistern with stars drifting in a dream"><style>@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}@keyframes tw{from{opacity:.3}to{opacity:1}}.dr{animation:drift 3s infinite ease-in-out}.tw{animation:tw 1.5s infinite alternate}</style><rect width="400" height="220" fill="#2a1747"/><g class="dr"><path d="M60 60 L90 30 L120 60 L110 110 L70 110Z" fill="#ff595e"/><rect x="60" y="78" width="60" height="6" fill="#ffca3a"/><rect x="60" y="92" width="60" height="6" fill="#8ac926"/><rect x="60" y="106" width="60" height="6" fill="#1982c4"/></g><polygon class="tw" points="260,30 266,46 282,46 269,55 274,71 260,61 246,71 251,55 238,46 254,46" fill="#ffe066"/><polygon class="tw" points="330,70 334,80 345,80 336,86 340,97 330,91 320,97 324,86 315,80 326,80" fill="#ffe066"/><circle class="tw" cx="200" cy="90" r="2" fill="#fff"/><ellipse cx="200" cy="180" rx="90" ry="22" fill="#6c4f3d"/><ellipse cx="200" cy="176" rx="72" ry="14" fill="#3b2a20"/><path d="M160 150 Q200 120 240 150" stroke="#c8b6ff" stroke-width="4" fill="none"/><text x="200" y="210" text-anchor="middle" font-size="12" fill="#ffe7a3" font-family="sans-serif">Jacob's son Joseph</text></svg>
+<figcaption>A robe, a pit, and a dream. Family favoritism can turn a home upside down.</figcaption>
+</figure>
+
+    <div id="beats" class="stack"></div>
+
+    <h3>Punch Lines</h3>
+    <p class="muted">Tap to reveal each one.</p>
+    <div id="punch" class="stack"></div>
+
+    <div class="card did-know" style="margin-top:14px">
+      <span class="tag">Did you know?</span>
+      <blockquote>There was no arbitrary choice on the part of God by which Esau was shut out from the blessings of salvation. The gifts of His grace through Christ are free to all. There is no election but one's own by which any may perish. God has set forth in His word the conditions upon which every soul will be elected to eternal life—obedience to His commandments, through faith in Christ.</blockquote>
+      <cite>Patriarchs and Prophets, p. 207</cite>
+    </div>
+
+    <h3>Talk it out</h3>
+    <p class="muted">Write your thoughts. They save automatically on your phone.</p>
+    <div id="talk" class="stack"></div>
+  </section>
+
+  <!-- THINK -->
+  <section class="panel" id="tab-think" aria-label="What do you think">
+    <h2>What Do You Think?</h2>
+    <p class="muted">Pick Agree, Not sure, or Disagree for each statement. Then check your thinking.</p>
+    <figure class="art">
+<svg viewBox="0 0 400 200" role="img" aria-label="Two hills joined by a bridge with a dove flying above"><style>@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(20px,-10px)}100%{transform:translate(0,0)}}@keyframes sun{from{opacity:.6}to{opacity:1}}.dv{animation:fly 4s infinite ease-in-out}.sn{animation:sun 3s infinite alternate}</style><rect width="400" height="200" fill="#7a3b2e"/><circle class="sn" cx="200" cy="60" r="28" fill="#ffb347"/><path d="M0 150 Q80 110 160 150 L160 200 L0 200Z" fill="#4a2c40"/><path d="M240 150 Q320 110 400 150 L400 200 L240 200Z" fill="#4a2c40"/><path d="M150 150 Q200 110 250 150" stroke="#ffe7a3" stroke-width="8" fill="none"/><g class="dv"><path d="M195 40 Q205 30 215 40 Q205 46 195 40Z" fill="#ffffff"/><path d="M200 42 L185 36 L198 44Z" fill="#ffffff"/></g></svg>
+<figcaption>Peacemakers build bridges. Choosing peace is a real choice you make every day.</figcaption>
+</figure>
+    <div id="thinkList" class="stack"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="checkThink" type="button" disabled>Check my thinking</button>
+    </div>
+    <div id="thinkSummary" class="card" hidden></div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="panel" id="tab-challenge" aria-label="Challenges">
+    <h2>Real-Life Challenges</h2>
+    <p class="muted">Pick an answer and explain why in at least 15 characters. Then the Bible tip unlocks. No fake answers, just honest ones.</p>
+    <p><span class="pill gold" id="challengeCount"></span></p>
+    <div id="challengeList" class="stack"></div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="panel" id="tab-study" aria-label="Study mode">
+    <h2>Study Mode</h2>
+    <h3>Quiz</h3>
+    <div class="card" id="quizBox"></div>
+
+    <h3>Flashcards</h3>
+    <div class="card">
+      <div class="flashcard" id="flash" role="button" tabindex="0" aria-label="Flip flashcard">
+        <div class="flash-inner">
+          <div class="face front"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="prevCard" type="button">Prev</button>
+        <span class="muted" id="cardCount" style="margin:0"></span>
+        <button class="btn ghost" id="nextCard" type="button">Next</button>
+      </div>
+      <button class="btn ghost" id="shuffleCards" type="button" style="width:100%">Shuffle cards</button>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="panel" id="tab-journal" aria-label="Journal">
+    <h2>My Journal</h2>
+    <h3>This week's plan</h3>
+    <p class="muted">Five days of reflections. Write at least 10 characters to earn XP.</p>
+    <div id="planList" class="stack"></div>
+
+    <h3>My answers</h3>
+    <div id="answerList" class="stack"></div>
+
+    <h3>Make my poster</h3>
+    <div class="card">
+      <label class="muted" for="posterSource">Start from one of your answers</label>
+      <select id="posterSource"></select>
+      <textarea id="posterText" rows="4" maxlength="300" aria-label="Poster text"></textarea>
+      <button class="btn" id="makePoster" type="button">Make poster</button>
+      <div id="posterWrap" hidden>
+        <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+        <a class="btn ghost" id="posterDownload" download="lesson-poster.png">Download PNG</a>
+      </div>
+    </div>
+
+    <h3>Export and reset</h3>
+    <div class="card export-tools">
+      <p class="muted" style="margin-top:0">Your name must be filled in before you export. Send the copied notes to your leader.</p>
+      <button class="btn ghost" id="showNotes" type="button" style="width:100%">Show all my notes</button>
+      <textarea id="notesOut" rows="10" readonly hidden></textarea>
+      <button class="btn ghost" id="copyNotes" type="button" hidden>Copy notes</button>
+      <button class="btn ghost" id="resetAll" type="button" style="width:100%;margin-top:10px">Reset everything</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Lesson sections">
+  <button class="tab active" data-tab="start" type="button">Start</button>
+  <button class="tab" data-tab="story" type="button">Story</button>
+  <button class="tab" data-tab="think" type="button">Think</button>
+  <button class="tab" data-tab="challenge" type="button">Challenge</button>
+  <button class="tab" data-tab="study" type="button">Study</button>
+  <button class="tab" data-tab="journal" type="button">Journal</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  const KEY = "cc-27-q1-l13-v1";
+  const C = {"title":"Lesson 13 · Family Fiascoes","date":"March 27, 2027","beats":[{"ref":"Genesis 34:1, 2, 24, 25","title":"Dinah gets hurt","text":"Dinah goes out to visit the women of the land. Shechem sees her, takes her, and rapes her. Later, Simeon and Levi take revenge and kill every male in the city. Sin spreads fast."},{"ref":"Genesis 35:1","title":"God calls Jacob back","text":"God tells Jacob to go up to Bethel. Even after a mess like that, God is still calling Jacob back to Himself."},{"ref":"Genesis 35:8, 16-19","title":"Loss after loss","text":"Deborah, Rebekah's nurse, dies. Then Rachel dies giving birth. Jacob loses people he loves, one after another."},{"ref":"Genesis 37:3-5","title":"The favorite","text":"Israel loves Joseph more than his other sons and makes him an ornate robe. His brothers see the favoritism, hate him, and cannot speak a kind word to him."},{"ref":"Genesis 37:23, 24, 26-28, 31-33","title":"Joseph is sold","text":"The brothers strip Joseph of his robe, throw him in a cistern, and sell him to Ishmaelites. Then they dip his robe in goat's blood and tell their father a lie. Jacob believes Joseph has been torn to pieces."}],"punch":[{"name":"Proverbs 17:1","ref":"Proverbs 17:1, NIV","text":"Better a dry crust with peace and quiet than a house full of feasting, with strife."},{"name":"Colossians 3:18-21","ref":"Colossians 3:18-21, The Message","text":"Wives, understand and support your husbands by submitting to them in ways that honor the Master. Husbands, go all out in love for your wives. . . . Children, do what your parents tell you. . . . Parents, don't come down too hard on your children or you'll crush their spirits."},{"name":"Romans 15:5-7","ref":"Romans 15:5-7, NIV","text":"Accept one another, then, just as Christ accepted you, in order to bring praise to God."},{"name":"Proverbs 14:30","ref":"Proverbs 14:30, NIV","text":"A heart at peace gives life to the body, but envy rots the bones."}],"talk":["Jacob's family had favorites, jealousy, and revenge. Which of those shows up most in your own life or friend group, and why?","Why do you think God put such messed-up stories in the Bible? What is He trying to say to you through them?","Joseph's brothers hated him because their dad loved him more. Have you ever felt like the favorite or the one left out? How did you handle it?","What is one practical way you could be a peacemaker in your home this week?"],"think":[{"text":"A family can be in conflict and still be within reach of God.","answer":"A","why":"The lesson says this family is in conflict, yet not beyond God's reach. Your family's problems do not put you outside God's care."},{"text":"It's harmless for parents to show clear favorites between their kids.","answer":"D","why":"Jacob's favoritism toward Joseph led to hatred and a terrible betrayal. Favoritism hurts the kids who are left out."},{"text":"A perfect family is one that never has any conflict.","answer":"D","why":"The lesson says the perfect family may be hard to find. Conflict happens in every family, and what matters is how you respond."},{"text":"Being a peacemaker can change how your family feels and acts toward each other.","answer":"A","why":"Romans 15:5-7 calls believers to accept one another, and the lesson encourages you to go out of your way to be a peacemaker."},{"text":"Getting revenge on someone who hurt your family is a good way to bring justice.","answer":"D","why":"Simeon and Levi took revenge and killed every male in the city. Revenge only multiplied the harm."},{"text":"Sometimes family members just won't get along, and nothing can be done about it.","answer":"NS","why":"Some situations are hard and take time. The lesson shows that God can work even in messy families, but change depends on choices people make."}],"challenges":[{"topic":"Favoritism","title":"The group chat favorite","scenario":"Your mom keeps posting pics of your cousin's perfect grades and never mentions yours. Your sibling is loving the attention, and you are getting quieter and angrier every day. You want to post something bitter in the family group chat.","options":["Post a sarcastic comment about your sibling's grades","Text your mom privately about how you feel","Stay quiet and let the anger build up"],"hint":{"text":"Joseph's brothers hated him because of favoritism. Their hate turned into real harm. Think about what your words could do.","ref":"Genesis 37:3-5"},"ask":"What is one calm, honest message you could send to your mom this week?"},{"topic":"Revenge","title":"The friend who burned you","scenario":"Someone in your friend group posted a screenshot of your private message to make you look bad. You want to share their embarrassing photo to get even. Your family says the situation is spiraling.","options":["Post their embarrassing photo to even things out","Talk to them directly, or ask a trusted adult for help","Delete your account and pretend nothing happened"],"hint":{"text":"Simeon and Levi took revenge and the damage spread to a whole city. Revenge rarely stops at one person.","ref":"Genesis 34:25"},"ask":"What would it look like to choose peace here, even if it is hard?"},{"topic":"Peer pressure","title":"Pressure at school","scenario":"Your friends want you to join them in mocking a classmate whose family is going through a divorce. You know it's wrong, but everyone is laughing and you do not want to be left out.","options":["Join in so you fit in","Walk away and refuse to laugh","Quietly check in on the classmate later"],"hint":{"text":"Proverbs 14:30 says envy and bitterness rot you from the inside. Jealousy and cruelty spread the same way.","ref":"Proverbs 14:30"},"ask":"Which one of these choices would you be proud of when you look back in a year?"}],"plan":[{"day":"Sabbath","text":"Read Proverbs 17:1. Write your own paraphrase of the verse and share it with someone in your home."},{"day":"Monday","text":"Read Genesis 35:11, 12 and Philippians 1:6. Write one place God might be working in your family right now."},{"day":"Tuesday","text":"Read James 4:7, 12. Pray for one person who is resisting God, and for yourself."},{"day":"Thursday","text":"Read Colossians 3:18-21. Pick one insight that matches something in your own life and write it down."},{"day":"Friday","text":"Read Romans 15:5-7. Be a peacemaker at least once this week. Let God go with you as you do it."}],"quiz":[{"id":1,"q":"In Genesis 35:11, 12, what does God promise Jacob?","options":["Gold, silver, and a new palace","Many descendants and the land","Peace with every neighbor","A quick end to family conflict"],"answer":1,"why":"God says to be fruitful and increase in number, and He gives the land to Jacob's descendants."},{"id":2,"q":"According to Proverbs 17:1, what is better than a house full of feasting with strife?","options":["A big meal with friends","A dry crust with peace and quiet","A quiet house with no food","A fancy house with no family"],"answer":1,"why":"The verse says a dry crust with peace and quiet is better than a feast with strife."},{"id":3,"q":"Which feeling does Proverbs 14:30 say rots the bones?","options":["Joy","Envy","Hope"],"answer":1,"why":"The verse says a heart at peace gives life, but envy rots the bones."},{"id":4,"q":"What does the Flashlight quote say are the conditions for every soul to be elected to eternal life?","options":["Money and good works alone","Obedience to His commandments, through faith in Christ","Being born into the right family","Never making a mistake"],"answer":1,"why":"Ellen White says the conditions are obedience to God's commandments, through faith in Christ."},{"id":5,"q":"Why did Joseph's brothers hate him in Genesis 37?","options":["He stole their money","Their father loved him more than any of them","He lied to Pharaoh","He refused to work"],"answer":1,"why":"The Bible says when the brothers saw their father loved Joseph more, they hated him."}],"cards":[{"front":"Key Text idea","back":"God's promise to Jacob, even in a messy family, was about land and descendants that God Himself would keep."},{"front":"Favoritism","back":"Jacob loved Joseph more than his sons. That favoritism fueled jealousy and hatred."},{"front":"Revenge","back":"Simeon and Levi's revenge killed every male in Shechem. Revenge spreads harm fast."},{"front":"Proverbs 17:1","back":"Peace and quiet beat a feast full of strife."},{"front":"Peacemaker","back":"Romans 15:5-7 calls you to accept one another, just as Christ accepted you."},{"front":"Choice","back":"Ellen White says every person has a choice to make about God's call on their life."}],"quotes":[{"t":"God has set forth in His word the conditions upon which every soul will be elected to eternal life.","s":"Patriarchs and Prophets, p. 207"},{"t":"Better a dry crust with peace and quiet than a house full of feasting, with strife.","s":"Proverbs 17:1, NIV"},{"t":"Go out of your way this week to be a peacemaker, and God will go with you and bless you!","s":"Cornerstone Connections, Friday"}],"poster":{"scene":"campfire","heading":"Peace Over Strife","lessonLine":"Lesson 13 · Family Fiascoes","verse":"Proverbs 17:1, NIV","footer":"Real Solid Stories · Q1 2027","defaultText":"Better a dry crust with peace and quiet than a house full of feasting, with strife.","colors":["#0b1026","#2a1b6e","#f7b267"]}};
+/* ---------- State ---------- */
+
+const LABEL = { A: "Agree", NS: "Not sure", D: "Disagree" };
+const DEFAULT_POSTER = C.poster.defaultText;
+
+function defaultState() {
+  return { student: { name: "", group: "" }, xp: 0, xpLog: {}, think: {}, thinkChecked: false, challenges: {}, talk: {}, plan: {}, quizFinished: false };
+}
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    const s = Object.assign(defaultState(), saved);
+    s.student = Object.assign({ name: "", group: "" }, saved.student || {});
+    return s;
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: keep working in memory */ }
+}
+let state = loadState();
+
+function award(id, pts) {
+  if (state.xpLog[id]) return;
+  state.xpLog[id] = pts;
+  state.xp += pts;
+  saveState();
+  refreshHeader();
+  toast("+" + pts + " XP");
+}
+
+function level() {
+  return state.xp >= 120 ? "Light-bearer" : state.xp >= 50 ? "Seeker" : "Explorer";
+}
+
+function planDone(i) { return (state.plan[i] || "").trim().length >= 10; }
+function unlockedCount() { return Object.values(state.challenges).filter(c => c && c.hintOpen).length; }
+
+function progress() {
+  const parts = [
+    state.thinkChecked ? 1 : 0,
+    unlockedCount() / C.challenges.length,
+    state.quizFinished ? 1 : 0,
+    C.plan.filter((_, i) => planDone(i)).length / C.plan.length,
+    C.talk.filter((_, i) => (state.talk[i] || "").trim().length > 0).length / C.talk.length
+  ];
+  return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100);
+}
+
+/* ---------- Helpers ---------- */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k in el && typeof v !== "string") el[k] = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+  }
+  for (const kid of kids.flat()) {
+    if (kid === undefined || kid === null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function refreshHeader() {
+  $("#xpPill").textContent = state.xp + " XP";
+  $("#levelPill").textContent = level();
+  $("#progressPill").textContent = progress() + "% done";
+  $("#progressFill").style.width = progress() + "%";
+}
+
+/* ---------- Tabs ---------- */
+
+function showTab(name) {
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  $$(".tab").forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "journal") renderJournal();
+}
+$$(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+/* ---------- Start: identity, quotes and share ---------- */
+
+function updateIdSaved() {
+  const name = state.student.name.trim();
+  $("#idSaved").textContent = name
+    ? "Saved on this device. Thanks, " + name + "!"
+    : "Add your name so your answers can be collected.";
+}
+function syncIdentity() {
+  $("#studentName").value = state.student.name;
+  $("#studentGroup").value = state.student.group;
+  updateIdSaved();
+}
+$("#studentName").addEventListener("input", e => {
+  state.student.name = e.target.value;
+  saveState();
+  updateIdSaved();
+});
+$("#studentGroup").addEventListener("input", e => {
+  state.student.group = e.target.value;
+  saveState();
+});
+
+let quoteIndex = new Date().getDate() % C.quotes.length;
+function showQuote(i) {
+  $("#quoteText").textContent = "\u201C" + C.quotes[i].t + "\u201D";
+  $("#quoteSrc").textContent = C.quotes[i].s;
+}
+$("#quoteBtn").addEventListener("click", () => {
+  quoteIndex = (quoteIndex + 1 + Math.floor(Math.random() * (C.quotes.length - 1))) % C.quotes.length;
+  showQuote(quoteIndex);
+});
+if (navigator.share) {
+  const shareBtn = $("#shareBtn");
+  shareBtn.hidden = false;
+  shareBtn.addEventListener("click", () => {
+    navigator.share({ title: C.title, text: "Check out this study page." }).catch(() => {});
+  });
+}
+
+/* ---------- Story ---------- */
+
+function renderStory() {
+  $("#beats").replaceChildren(...C.beats.map(b =>
+    h("details", { class: "beat" },
+      h("summary", null, b.title, h("span", { class: "ref", text: b.ref })),
+      h("p", { text: b.text })
+    )
+  ));
+
+  $("#punch").replaceChildren(...C.punch.map(p =>
+    h("details", { class: "punch" },
+      h("summary", null, p.name, h("span", { class: "ref", text: p.ref })),
+      h("p", { text: p.text })
+    )
+  ));
+
+  $("#talk").replaceChildren(...C.talk.map((q, i) => {
+    const saved = h("p", { class: "saved", text: "" });
+    const ta = h("textarea", {
+      rows: 3, maxLength: 500, placeholder: "Your thoughts...", "aria-label": "Talk it out answer " + (i + 1),
+      oninput: e => {
+        state.talk[i] = e.target.value;
+        saveState();
+        saved.textContent = "Saved";
+        if (e.target.value.trim().length >= 20) award("talk" + i, 5);
+        refreshHeader();
+      }
+    });
+    ta.value = state.talk[i] || "";
+    return h("div", { class: "card" }, h("p", { class: "stmt", text: (i + 1) + ". " + q }), ta, saved);
+  }));
+}
+
+/* ---------- Think ---------- */
+
+function renderThinkSummary() {
+  const box = $("#thinkSummary");
+  if (!state.thinkChecked) { box.hidden = true; return; }
+  const matched = C.think.filter((t, i) => state.think[i] === t.answer).length;
+  box.hidden = false;
+  box.replaceChildren(
+    h("h3", { text: "You matched the lesson on " + matched + " of " + C.think.length }),
+    h("p", { class: "muted", text: matched === C.think.length
+      ? "Nice. Now explain one of these to a friend."
+      : "Different views are fine. The reasons below show the lesson's thinking." })
+  );
+}
+
+function renderThink() {
+  $("#thinkList").replaceChildren(...C.think.map((t, i) => {
+    const cur = state.think[i];
+    const kids = [
+      h("p", { class: "stmt", text: (i + 1) + ". " + t.text }),
+      h("div", { class: "seg" }, ["A", "NS", "D"].map(k =>
+        h("button", {
+          class: "seg-btn" + (cur === k ? " on" : ""),
+          type: "button",
+          "aria-pressed": String(cur === k),
+          text: LABEL[k],
+          onclick: () => { state.think[i] = k; saveState(); renderThink(); }
+        })
+      ))
+    ];
+    if (state.thinkChecked) {
+      kids.push(h("div", { class: "why" },
+        h("strong", { text: cur === t.answer ? "Same as the lesson." : "Different from the lesson view." }),
+        h("p", { text: "Lesson view: " + LABEL[t.answer] + ". " + t.why })
+      ));
+    }
+    return h("div", { class: "card" }, kids);
+  }));
+
+  const answered = C.think.filter((_, i) => state.think[i]).length;
+  $("#checkThink").disabled = answered < C.think.length;
+  renderThinkSummary();
+}
+
+$("#checkThink").addEventListener("click", () => {
+  state.thinkChecked = true;
+  saveState();
+  if (C.think.every((t, i) => state.think[i] === t.answer)) award("think", 10);
+  renderThink();
+});
+
+/* ---------- Challenges (hidden tips) ---------- */
+
+// Index of the strongest option for each challenge. Only that choice earns XP.
+const CHALLENGE_BEST = [1, 1, 2];
+
+function challengeCard(c, i) {
+  const s = state.challenges[i] || (state.challenges[i] = {});
+  const ready = () => s.choice !== undefined && (s.reason || "").trim().length >= 15;
+
+  const hintBtn = h("button", {
+    class: "btn",
+    type: "button",
+    text: s.hintOpen ? "Tip unlocked" : "Unlock my Bible tip",
+    disabled: s.hintOpen || !ready(),
+    onclick: () => {
+      s.hintOpen = true;
+      saveState();
+      if (s.choice === CHALLENGE_BEST[i]) award("challenge" + i, 15);
+      renderChallenges();
+    }
+  });
+
+  const reason = h("textarea", {
+    rows: 3, maxLength: 400, placeholder: "Why? Write at least 15 characters in your own words.", "aria-label": "Your reason",
+    oninput: e => {
+      s.reason = e.target.value;
+      saveState();
+      hintBtn.disabled = s.hintOpen || !ready();
+    }
+  });
+  reason.value = s.reason || "";
+
+  const hintArea = s.hintOpen
+    ? h("div", { class: "hint" },
+        h("strong", { text: "Bible tip" }),
+        h("p", { text: c.hint.text }),
+        h("cite", { text: c.hint.ref }),
+        h("p", { class: "ask", text: "Ask yourself: " + c.ask })
+      )
+    : h("p", { class: "locked", text: "Tip hidden. Pick an option and explain your reason to unlock it." });
+
+  return h("article", { class: "card challenge" },
+    h("span", { class: "tag", text: c.topic }),
+    h("h3", { text: (i + 1) + ". " + c.title }),
+    h("p", { class: "scenario", text: c.scenario }),
+    h("div", { class: "opts" }, c.options.map((o, j) =>
+      h("button", {
+        class: "opt" + (s.choice === j ? " on" : ""),
+        type: "button",
+        "aria-pressed": String(s.choice === j),
+        text: o,
+        onclick: () => { s.choice = j; saveState(); renderChallenges(); }
+      })
+    )),
+    reason,
+    hintBtn,
+    hintArea
+  );
+}
+
+function renderChallenges() {
+  $("#challengeList").replaceChildren(...C.challenges.map((c, i) => challengeCard(c, i)));
+  $("#challengeCount").textContent = unlockedCount() + " / " + C.challenges.length + " tips unlocked";
+  refreshHeader();
+}
+
+/* ---------- Study: quiz ---------- */
+
+let quiz = { order: [], pos: 0, score: 0, picked: null };
+
+function startQuiz() {
+  quiz = { order: shuffle(C.quiz.map((_, i) => i)), pos: 0, score: 0, picked: null };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = $("#quizBox");
+  const n = quiz.order.length;
+  if (quiz.pos >= n) {
+    box.replaceChildren(
+      h("h3", { text: "You scored " + quiz.score + " / " + n }),
+      h("p", { class: "muted", text: quiz.score === n ? "Perfect. You're ready for the discussion." : "Re-read the Story tab, then run it again." }),
+      h("button", { class: "btn", type: "button", text: "Try again", onclick: startQuiz })
+    );
+    return;
+  }
+  const q = C.quiz[quiz.order[quiz.pos]];
+  const opts = q.options.map((o, j) => {
+    let cls = "opt";
+    if (quiz.picked !== null) {
+      if (j === q.answer) cls += " ok";
+      else if (j === quiz.picked) cls += " bad";
+    }
+    return h("button", { class: cls, type: "button", text: o, disabled: quiz.picked !== null, onclick: () => answerQuiz(j) });
+  });
+  const kids = [
+    h("p", { class: "muted", text: "Question " + (quiz.pos + 1) + " of " + n }),
+    h("h3", { text: q.q }),
+    h("div", { class: "opts" }, opts)
+  ];
+  if (quiz.picked !== null) {
+    const right = quiz.picked === q.answer;
+    kids.push(
+      h("p", { class: "feedback " + (right ? "good" : "miss"), text: (right ? "Correct! " : "Not quite. ") + q.why }),
+      h("button", { class: "btn", type: "button", text: quiz.pos + 1 === n ? "See my score" : "Next question", onclick: nextQuiz })
+    );
+  }
+  box.replaceChildren(...kids);
+}
+
+function answerQuiz(j) {
+  const q = C.quiz[quiz.order[quiz.pos]];
+  quiz.picked = j;
+  if (j === q.answer) {
+    quiz.score++;
+    if (!state.quizFinished) award("quiz" + q.id, 5);
+  }
+  renderQuiz();
+}
+
+function nextQuiz() {
+  quiz.pos++;
+  quiz.picked = null;
+  if (quiz.pos >= quiz.order.length && !state.quizFinished) {
+    state.quizFinished = true;
+    saveState();
+    if (quiz.score === quiz.order.length) award("quizDone", 20);
+  }
+  renderQuiz();
+  refreshHeader();
+}
+
+/* ---------- Study: flashcards ---------- */
+
+let fc = { order: C.cards.map((_, i) => i), pos: 0 };
+
+function renderCard() {
+  const c = C.cards[fc.order[fc.pos]];
+  const el = $("#flash");
+  el.classList.remove("flipped");
+  $(".front", el).textContent = c.front;
+  $(".back", el).textContent = c.back;
+  $("#cardCount").textContent = (fc.pos + 1) + " / " + C.cards.length;
+}
+
+function flipCard() { $("#flash").classList.toggle("flipped"); }
+$("#flash").addEventListener("click", flipCard);
+$("#flash").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
+});
+$("#prevCard").addEventListener("click", () => { fc.pos = (fc.pos - 1 + C.cards.length) % C.cards.length; renderCard(); });
+$("#nextCard").addEventListener("click", () => { fc.pos = (fc.pos + 1) % C.cards.length; renderCard(); });
+$("#shuffleCards").addEventListener("click", () => { fc.order = shuffle(fc.order); fc.pos = 0; renderCard(); });
+
+/* ---------- Journal ---------- */
+
+function answeredChallenges() {
+  return C.challenges
+    .map((c, i) => ({ c, i, s: state.challenges[i] || {} }))
+    .filter(x => (x.s.reason || "").trim().length > 0);
+}
+
+function renderJournal() {
+  $("#planList").replaceChildren(...C.plan.map((p, i) => {
+    const ta = h("textarea", {
+      rows: 2, maxLength: 300, placeholder: "Your answer...", "aria-label": p.day + " reflection",
+      oninput: e => {
+        state.plan[i] = e.target.value;
+        saveState();
+        if (planDone(i)) award("plan" + i, 5);
+        refreshHeader();
+      }
+    });
+    ta.value = state.plan[i] || "";
+    return h("div", { class: "card plan-item" }, h("strong", { text: p.day + " · " + p.text }), ta);
+  }));
+
+  const answers = answeredChallenges();
+  const talkAnswers = C.talk.map((q, i) => ({ q, a: (state.talk[i] || "").trim() })).filter(x => x.a);
+  const list = [
+    ...answers.map(x => h("div", { class: "card" },
+      h("h4", { text: x.c.title }),
+      h("p", { class: "muted", text: x.s.choice !== undefined ? "My pick: " + x.c.options[x.s.choice] : "No pick yet" }),
+      h("p", { text: x.s.reason })
+    )),
+    ...talkAnswers.map(x => h("div", { class: "card" },
+      h("h4", { text: "Talk it out" }),
+      h("p", { class: "muted", text: x.q }),
+      h("p", { text: x.a })
+    ))
+  ];
+  $("#answerList").replaceChildren(...(list.length ? list : [h("p", { class: "muted", text: "Nothing yet. Your answers show up here." })]));
+
+  const sel = $("#posterSource");
+  const current = sel.value;
+  sel.replaceChildren(
+    h("option", { value: "", text: "Write my own" }),
+    ...answers.map(x => h("option", { value: x.s.reason, text: x.c.title }))
+  );
+  if ([...sel.options].some(o => o.value === current)) sel.value = current;
+}
+
+$("#posterSource").addEventListener("change", e => {
+  if (e.target.value) $("#posterText").value = e.target.value;
+});
+
+function wrapText(g, text, x, y, maxW, lh, maxLines) {
+  const words = text.split(/\s+/);
+  let line = "";
+  let lines = [];
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (g.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "...";
+  }
+  lines.forEach((l, i) => g.fillText(l, x, y + i * lh));
+  return y + lines.length * lh;
+}
+
+function makePoster(text) {
+  const c = $("#posterCanvas");
+  const g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  drawPosterScene(g, W, H, C.poster.scene);
+
+  g.textAlign = "center";
+  g.fillStyle = "#ffffff";
+  g.font = "bold 96px system-ui, sans-serif";
+  g.fillText(C.poster.heading, W / 2, 220);
+  g.fillStyle = "#ffd166";
+  g.font = "600 42px system-ui, sans-serif";
+  g.fillText(C.poster.lessonLine, W / 2, 300);
+
+  g.fillStyle = "#ffffff";
+  g.font = "500 56px system-ui, sans-serif";
+  wrapText(g, "\u201C" + text + "\u201D", W / 2, 470, 880, 76, 8);
+
+  g.fillStyle = "#ffd166";
+  g.font = "600 40px system-ui, sans-serif";
+  g.fillText(C.poster.verse, W / 2, 1230);
+  g.fillStyle = "#ffffff";
+  g.font = "30px system-ui, sans-serif";
+  g.fillText(C.poster.footer, W / 2, 1290);
+
+  $("#posterWrap").hidden = false;
+  $("#posterDownload").href = c.toDataURL("image/png");
+}
+
+$("#makePoster").addEventListener("click", () => {
+  const text = $("#posterText").value.trim() || DEFAULT_POSTER;
+  makePoster(text);
+});
+
+/* ---------- Export and reset ---------- */
+
+function journalText() {
+  const name = state.student.name.trim();
+  const group = state.student.group.trim();
+  const lines = [
+    "Student: " + name,
+    "Group: " + (group || "-"),
+    "Lesson: " + C.poster.lessonLine + " (" + C.date + ")",
+    "",
+    "Challenges:"
+  ];
+  answeredChallenges().forEach(x => {
+    const pick = x.s.choice !== undefined ? x.c.options[x.s.choice] : "no pick";
+    lines.push("- " + x.c.title + " | " + pick + " | " + x.s.reason.trim());
+  });
+  lines.push("", "Talk it out:");
+  C.talk.forEach((q, i) => {
+    const a = (state.talk[i] || "").trim();
+    if (a) lines.push("- " + q, "  " + a);
+  });
+  lines.push("", "Week plan:");
+  C.plan.forEach((p, i) => {
+    const a = (state.plan[i] || "").trim();
+    if (a) lines.push("- " + p.day + ": " + a);
+  });
+  return lines.join("\n");
+}
+
+$("#showNotes").addEventListener("click", () => {
+  if (!state.student.name.trim()) {
+    toast("Add your name first");
+    $("#studentName").focus();
+    return;
+  }
+  const box = $("#notesOut");
+  box.value = journalText();
+  box.hidden = false;
+  $("#copyNotes").hidden = false;
+  box.focus();
+  box.select();
+});
+
+$("#copyNotes").addEventListener("click", () => {
+  const box = $("#notesOut");
+  box.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(box.value).then(() => toast("Copied"), () => toast("Press Ctrl+C to copy"));
+  } else {
+    toast("Press Ctrl+C to copy");
+  }
+});
+
+$("#resetAll").addEventListener("click", () => {
+  if (!confirm("Reset all your name, XP, answers, notes and progress?")) return;
+  // Reset keeps half of the XP from the first attempt and blocks re-earning the same items.
+  const firstAttemptXp = state.firstAttemptXp !== undefined ? state.firstAttemptXp : state.xp;
+  const earnedLog = state.xpLog;
+  state = defaultState();
+  state.firstAttemptXp = firstAttemptXp;
+  state.xp = Math.floor(firstAttemptXp / 2);
+  state.xpLog = earnedLog;
+  saveState();
+  $("#notesOut").hidden = true;
+  $("#copyNotes").hidden = true;
+  $("#posterWrap").hidden = true;
+  syncIdentity();
+  renderAll();
+  toast("Progress reset");
+});
+
+/* ---------- Init ---------- */
+
+function renderAll() {
+  renderStory();
+  renderThink();
+  renderChallenges();
+  startQuiz();
+  renderCard();
+  renderJournal();
+  refreshHeader();
+}
+
+syncIdentity();
+showQuote(quoteIndex);
+renderAll();
+
+/* ---------- Animated starfield ---------- */
+
+const canvas = $("#stars");
+const ctx = canvas.getContext("2d");
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stars = [];
+
+function sizeStars() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const count = Math.min(160, Math.round(canvas.width * canvas.height / 9000));
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.4 + 0.2,
+    s: Math.random() * 0.02 + 0.005,
+    p: Math.random() * Math.PI * 2
+  }));
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ffffff";
+  for (const s of stars) {
+    ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t / 1000 * s.s * 40 + s.p));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (!reduceMotion) requestAnimationFrame(drawStars);
+}
+
+sizeStars();
+window.addEventListener("resize", sizeStars);
+requestAnimationFrame(drawStars);
+
+})();
+</script>
+<script src="poster-scenes.js"></script>
+</body>
+</html>

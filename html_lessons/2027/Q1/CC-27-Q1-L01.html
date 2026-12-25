@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb4a2">
+<meta name="description" content="Lesson 1: The Way of Two Worlds. Q1 2027 interactive study page for teens. Works offline on any phone.">
+<title>Lesson 1 · The Way of Two Worlds</title>
+<style>
+  :root {
+    --navy: #0b1026;
+    --violet: #2a1b6e;
+    --gold: #ffd166;
+    --accent: #7cf5ff;
+    --text: #f4f6ff;
+    --muted: #b9bfd9;
+    --card: rgba(255, 255, 255, 0.07);
+    --line: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(165deg, var(--navy) 0%, var(--violet) 100%) fixed;
+    min-height: 100vh;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  header.top {
+    position: sticky; top: 0; z-index: 5;
+    padding: 14px 16px 10px;
+    background: rgba(11, 16, 38, 0.85);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  header h1 { margin: 2px 0 8px; font-size: 22px; line-height: 1.2; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line);
+  }
+  .pill.gold { color: var(--gold); }
+  .bar { height: 6px; margin-top: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+  #progressFill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.6s ease; }
+
+  main { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; padding: 14px 14px 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade 0.35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .panel h2 { font-size: 24px; margin: 8px 2px 4px; }
+  .panel h3 { font-size: 18px; margin: 22px 2px 10px; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 2px 12px; }
+  .stack { display: grid; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-bottom: 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .stack > .card { margin-bottom: 0; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--navy); background: var(--accent); padding: 3px 9px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .card h3 { margin-top: 0; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  blockquote { margin: 6px 0; font-size: 17px; line-height: 1.5; font-style: italic; }
+  cite { display: block; font-size: 14px; color: var(--gold); font-style: normal; font-weight: 600; margin-top: 4px; }
+  p { line-height: 1.55; }
+  .stmt { font-size: 17px; font-weight: 600; margin: 0 0 12px; line-height: 1.4; }
+
+  /* Hero and images */
+  figure.art { margin: 0 0 14px; }
+  figure.art svg { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .tw { animation: twinkle 3s ease-in-out infinite; }
+  .flow { stroke-dasharray: 10 8; animation: flow 1.6s linear infinite; }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes flow { to { stroke-dashoffset: -36; } }
+  @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+  /* Buttons and inputs */
+  .btn {
+    display: inline-block; min-height: 44px; padding: 11px 18px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), #ff9f7a); color: #1b1026;
+    font: 700 16px system-ui, sans-serif; cursor: pointer; text-decoration: none; text-align: center;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 12px 0; }
+  textarea {
+    width: 100%; margin: 8px 0; padding: 12px; border-radius: 14px; resize: vertical;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line);
+    font: 16px system-ui, sans-serif; /* 16px stops iOS zoom */
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  select {
+    width: 100%; min-height: 44px; padding: 10px; border-radius: 14px; margin: 8px 0;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line); font: 16px system-ui, sans-serif;
+  }
+  .opts { display: grid; gap: 8px; margin: 10px 0; }
+  .opt {
+    width: 100%; min-height: 44px; padding: 12px 14px; text-align: left; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--text);
+    font: 16px system-ui, sans-serif; cursor: pointer;
+  }
+  .opt.on { border-color: var(--gold); background: rgba(255, 209, 102, 0.15); }
+  .opt.ok { border-color: #5ef0a0; background: rgba(94, 240, 160, 0.16); }
+  .opt.bad { border-color: #ff7a8a; background: rgba(255, 122, 138, 0.16); }
+  .opt:disabled { cursor: default; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg-btn {
+    min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06); color: var(--text); font: 600 15px system-ui, sans-serif; cursor: pointer;
+  }
+  .seg-btn.on { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+  .why { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: rgba(124, 245, 255, 0.08); border-radius: 10px; }
+  .why p { margin: 4px 0 0; font-size: 15px; }
+
+  /* Story details */
+  details.beat, details.punch {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  }
+  details summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: " +"; color: var(--gold); }
+  details[open] summary::after { content: " –"; }
+  details p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .ref { display: block; font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+  .did-know { border-color: rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.07); }
+  .saved { font-size: 13px; color: #5ef0a0; min-height: 18px; margin: 0; }
+
+  /* Challenges */
+  .hint { margin-top: 10px; padding: 12px 14px; border-left: 4px solid var(--gold); background: rgba(255, 209, 102, 0.1); border-radius: 12px; }
+  .hint p { margin: 6px 0; }
+  .hint .ask { color: var(--muted); font-size: 15px; }
+  .locked {
+    margin: 10px 0 0; padding: 12px; text-align: center; font-size: 14px; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: 12px;
+  }
+  .scenario { font-size: 16px; margin: 0 0 4px; }
+  .challenge .btn { width: 100%; margin-top: 4px; }
+
+  /* Quiz and flashcards */
+  .feedback { padding: 10px 12px; border-radius: 12px; font-size: 15px; }
+  .feedback.good { background: rgba(94, 240, 160, 0.14); }
+  .feedback.miss { background: rgba(255, 122, 138, 0.14); }
+  .flashcard { perspective: 1000px; cursor: pointer; margin-bottom: 4px; }
+  .flash-inner { position: relative; min-height: 190px; transition: transform 0.55s; transform-style: preserve-3d; }
+  .flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 20px; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    font-size: 17px; line-height: 1.45; border: 1px solid var(--line);
+  }
+  .front { background: linear-gradient(135deg, #3d2a86, #1b1450); font-size: 22px; font-weight: 800; color: var(--gold); }
+  .back { background: linear-gradient(135deg, #0f6b7a, #1b1450); transform: rotateY(180deg); }
+
+  /* Journal and poster */
+  .plan-item strong { display: block; margin-bottom: 4px; }
+  #posterWrap { margin-top: 12px; }
+  #posterCanvas { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto 12px; border-radius: 16px; border: 1px solid var(--line); }
+  #posterWrap .btn { display: block; width: 100%; }
+  #notesOut { font-size: 14px; }
+
+  /* Bottom tab bar */
+  nav.tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(11, 16, 38, 0.94); border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .tab {
+    flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: transparent;
+    color: var(--muted); font: 700 12px system-ui, sans-serif; cursor: pointer;
+  }
+  .tab.active { color: var(--navy); background: var(--gold); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 20;
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: 0.3s;
+    background: var(--gold); color: #1b1026; font-weight: 800; padding: 10px 18px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  .field { display: block; margin: 10px 0; font-size: 15px; color: var(--muted); }
+  .field input {
+    display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 10px 12px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line); font: 16px system-ui, sans-serif;
+  }
+  .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .id-card { border-color: rgba(124, 245, 255, 0.45); }
+  .export-tools .btn { width: 100%; margin-top: 10px; }
+
+  :root { --accent: #ffb4a2; }
+  body { background: linear-gradient(165deg, #1a0b2e 0%, #5b1a3a 50%, #0b1026 100%) fixed; }
+  </style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<noscript><p style="padding:20px">This page needs JavaScript turned on.</p></noscript>
+
+<header class="top">
+  <span class="kicker">Real Solid Stories · Q1 2027 · Lesson 1</span> <a href="../../../index.html" style="color:var(--gold)">← Back to home</a>
+  <h1>The Way of Two Worlds</h1>
+  <div class="stats">
+    <span class="pill" id="levelPill">Explorer</span>
+    <span class="pill gold" id="xpPill">0 XP</span>
+    <span class="pill" id="progressPill">0% done</span>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="progressFill"></span></div>
+</header>
+
+<main>
+
+  <!-- START -->
+  <section class="panel active" id="tab-start" aria-label="Start">
+    <div class="card id-card">
+      <span class="tag">Who is studying?</span>
+      <p class="muted" style="margin-top:0">Type your name so your answers can be collected. Everything saves on this device.</p>
+      <label class="field" for="studentName">Name
+        <input id="studentName" type="text" maxlength="60" autocomplete="name" placeholder="Your first and last name">
+      </label>
+      <label class="field" for="studentGroup">Group or class (optional)
+        <input id="studentGroup" type="text" maxlength="60" placeholder="For example: Youth Sabbath School, Room 4">
+      </label>
+      <p class="saved" id="idSaved"></p>
+    </div>
+
+    <figure class="art">
+<svg viewBox='0 0 400 240' role='img' aria-label='Night sky with twinkling stars, a falling star, and the blue Earth below'><style>@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes fall{0%{transform:translate(0px,0px);opacity:0}15%{opacity:1}100%{transform:translate(-150px,110px);opacity:0}}.tw{animation:tw 2.6s ease-in-out infinite}.fall{animation:fall 3.4s linear infinite}</style><rect width='400' height='240' fill='#1a0b2e'/><circle class='tw' cx='40' cy='30' r='2' fill='#fff'/><circle class='tw' cx='110' cy='60' r='1.5' fill='#fff' style='animation-delay:.6s'/><circle class='tw' cx='190' cy='24' r='2' fill='#fff' style='animation-delay:1.2s'/><circle class='tw' cx='270' cy='70' r='1.6' fill='#fff' style='animation-delay:.3s'/><circle class='tw' cx='350' cy='36' r='2.2' fill='#fff' style='animation-delay:1.8s'/><circle class='tw' cx='320' cy='120' r='1.4' fill='#fff' style='animation-delay:.9s'/><circle class='tw' cx='60' cy='130' r='1.6' fill='#fff' style='animation-delay:2s'/><g class='fall'><path d='M330 30 L300 46' stroke='#ffd166' stroke-width='3' stroke-linecap='round'/><circle cx='330' cy='30' r='4' fill='#ffd166'/></g><circle cx='200' cy='330' r='150' fill='#2b7bb9'/><path d='M120 250 q30 -20 60 -6 q25 -14 50 4 q30 -8 60 8 q-40 18 -90 14 q-50 6 -80 -20z' fill='#5fbf7a'/><path d='M230 290 q30 -18 70 -4 q20 6 10 20 q-40 12 -80 -16z' fill='#5fbf7a'/></svg>
+<figcaption>A falling star over a quiet Earth. The story starts in the sky.</figcaption>
+</figure>
+
+    <div class="card">
+      <span class="tag">Big question</span>
+      <h2 style="margin:4px 0 8px;font-size:22px">Why did God let sin into His perfect world?</h2>
+      <p>Ever wondered why a good God would allow pain and sin? This lesson takes you from a war in heaven to the first Sabbath on a brand-new Earth. Grab your Bible, because the answers start in the story itself.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Key text</span>
+      <blockquote>Then war broke out in heaven. Michael and his angels fought against the dragon, and the dragon and his angels fought back. But he was not strong enough, and they lost their place in heaven. The great dragon was hurled down—that ancient serpent called the devil, or Satan, who leads the whole world astray. He was hurled to the earth, and his angels with him.</blockquote>
+      <cite>Revelation 12:7-9, NIV</cite>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Today's mission</h3>
+      <ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li>Read Isaiah 14, Revelation 12, Genesis 1, and Genesis 2.</li>
+        <li>Find one thing in the story that shows what God's character is really like.</li>
+        <li>Pick one verse you could explain to a friend in your own words.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="tag">Quote</span>
+      <blockquote id="quoteText"></blockquote>
+      <cite id="quoteSrc"></cite>
+      <div class="row">
+        <button class="btn ghost" id="quoteBtn" type="button">Another quote</button>
+        <button class="btn ghost" id="shareBtn" type="button" hidden>Share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="panel" id="tab-story" aria-label="Story">
+    <h2>The Story</h2>
+    <p class="muted">Tap each beat to uncover the story, from the fall in heaven to the first Sabbath.</p>
+    <figure class="art">
+<svg viewBox='0 0 400 220' role='img' aria-label='A bright star falling from heaven while pink and purple clouds drift past'><style>@keyframes drift{0%{transform:translateX(-20px)}50%{transform:translateX(20px)}100%{transform:translateX(-20px)}}@keyframes drop{0%{transform:translate(0px,0px);opacity:0}20%{opacity:1}100%{transform:translate(-120px,140px);opacity:0}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}.cl{animation:drift 6s ease-in-out infinite}.dr{animation:drop 3s linear infinite}.pu{animation:pulse 2s ease-in-out infinite;transform-origin:200px 60px}</style><rect width='400' height='220' fill='#3b0f2e'/><circle cx='200' cy='60' r='34' fill='#ffb4a2' opacity='.35' class='pu'/><circle cx='200' cy='60' r='14' fill='#ffd166'/><g class='dr'><circle cx='300' cy='30' r='5' fill='#ff8fa3'/><path d='M300 30 L330 6' stroke='#ff8fa3' stroke-width='3' stroke-linecap='round'/></g><g class='cl'><ellipse cx='90' cy='120' rx='46' ry='16' fill='#f4a3b5'/><ellipse cx='120' cy='110' rx='30' ry='14' fill='#f4a3b5'/></g><g class='cl' style='animation-delay:-3s'><ellipse cx='300' cy='150' rx='50' ry='16' fill='#c7a0ff'/><ellipse cx='270' cy='140' rx='28' ry='13' fill='#c7a0ff'/></g><path d='M0 200 Q200 170 400 200 L400 220 L0 220Z' fill='#2b7bb9'/></svg>
+<figcaption>Heaven, a fall, and a new world coming together.</figcaption>
+</figure>
+
+    <div id="beats" class="stack"></div>
+
+    <h3>Punch Lines</h3>
+    <p class="muted">Tap to reveal each one.</p>
+    <div id="punch" class="stack"></div>
+
+    <div class="card did-know" style="margin-top:14px">
+      <span class="tag">Did you know?</span>
+      <blockquote>God could employ only such means as were consistent with truth and righteousness. Satan could use what God could not—flattery and deceit. He had sought to falsify the word of God and had misrepresented His plan of government.</blockquote>
+      <cite>Patriarchs and Prophets, p. 42</cite>
+    </div>
+
+    <h3>Talk it out</h3>
+    <p class="muted">Write your thoughts. They save automatically on your phone.</p>
+    <div id="talk" class="stack"></div>
+  </section>
+
+  <!-- THINK -->
+  <section class="panel" id="tab-think" aria-label="What do you think">
+    <h2>What Do You Think?</h2>
+    <p class="muted">Pick Agree, Not sure, or Disagree for each statement. Then check your thinking.</p>
+    <figure class="art">
+<svg viewBox='0 0 400 200' role='img' aria-label='A fork in the road: a dark path on the left with pride, and a bright path with a sun on the right with love'><style>@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}@keyframes walk{0%{transform:translateX(0px)}100%{transform:translateX(120px)}}.gl{animation:glow 2.8s ease-in-out infinite}.wk{animation:walk 4s ease-in-out infinite alternate}</style><rect width='400' height='200' fill='#0b1026'/><path d='M200 200 L200 120 L90 40' stroke='#6b5b95' stroke-width='10' fill='none' stroke-linecap='round'/><path d='M200 200 L200 120 L310 40' stroke='#ffd166' stroke-width='10' fill='none' stroke-linecap='round' class='gl'/><circle cx='310' cy='36' r='18' fill='#ffd166' class='gl'/><circle cx='90' cy='36' r='12' fill='#6b5b95'/><text x='60' y='80' fill='#c7a0ff' font-size='13' font-family='sans-serif'>Pride</text><text x='285' y='80' fill='#ffd166' font-size='13' font-family='sans-serif'>Love</text><circle class='wk' cx='200' cy='170' r='8' fill='#7cf5ff'/></svg>
+<figcaption>Two paths. Pride walks one way. Freely chosen love walks the other.</figcaption>
+</figure>
+    <div id="thinkList" class="stack"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="checkThink" type="button" disabled>Check my thinking</button>
+    </div>
+    <div id="thinkSummary" class="card" hidden></div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="panel" id="tab-challenge" aria-label="Challenges">
+    <h2>Real-Life Challenges</h2>
+    <p class="muted">Pick an answer and explain why in at least 15 characters. Then the Bible tip unlocks. No fake answers, just honest ones.</p>
+    <p><span class="pill gold" id="challengeCount"></span></p>
+    <div id="challengeList" class="stack"></div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="panel" id="tab-study" aria-label="Study mode">
+    <h2>Study Mode</h2>
+    <h3>Quiz</h3>
+    <div class="card" id="quizBox"></div>
+
+    <h3>Flashcards</h3>
+    <div class="card">
+      <div class="flashcard" id="flash" role="button" tabindex="0" aria-label="Flip flashcard">
+        <div class="flash-inner">
+          <div class="face front"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="prevCard" type="button">Prev</button>
+        <span class="muted" id="cardCount" style="margin:0"></span>
+        <button class="btn ghost" id="nextCard" type="button">Next</button>
+      </div>
+      <button class="btn ghost" id="shuffleCards" type="button" style="width:100%">Shuffle cards</button>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="panel" id="tab-journal" aria-label="Journal">
+    <h2>My Journal</h2>
+    <h3>This week's plan</h3>
+    <p class="muted">Five days of reflections. Write at least 10 characters to earn XP.</p>
+    <div id="planList" class="stack"></div>
+
+    <h3>My answers</h3>
+    <div id="answerList" class="stack"></div>
+
+    <h3>Make my poster</h3>
+    <div class="card">
+      <label class="muted" for="posterSource">Start from one of your answers</label>
+      <select id="posterSource"></select>
+      <textarea id="posterText" rows="4" maxlength="300" aria-label="Poster text"></textarea>
+      <button class="btn" id="makePoster" type="button">Make poster</button>
+      <div id="posterWrap" hidden>
+        <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+        <a class="btn ghost" id="posterDownload" download="lesson-poster.png">Download PNG</a>
+      </div>
+    </div>
+
+    <h3>Export and reset</h3>
+    <div class="card export-tools">
+      <p class="muted" style="margin-top:0">Your name must be filled in before you export. Send the copied notes to your leader.</p>
+      <button class="btn ghost" id="showNotes" type="button" style="width:100%">Show all my notes</button>
+      <textarea id="notesOut" rows="10" readonly hidden></textarea>
+      <button class="btn ghost" id="copyNotes" type="button" hidden>Copy notes</button>
+      <button class="btn ghost" id="resetAll" type="button" style="width:100%;margin-top:10px">Reset everything</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Lesson sections">
+  <button class="tab active" data-tab="start" type="button">Start</button>
+  <button class="tab" data-tab="story" type="button">Story</button>
+  <button class="tab" data-tab="think" type="button">Think</button>
+  <button class="tab" data-tab="challenge" type="button">Challenge</button>
+  <button class="tab" data-tab="study" type="button">Study</button>
+  <button class="tab" data-tab="journal" type="button">Journal</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  const KEY = "cc-27-q1-l01-v1";
+  const C = {"title":"Lesson 1 · The Way of Two Worlds","date":"Jan 2, 2027","beats":[{"ref":"Isaiah 14:12-14","title":"Pride Starts the Fall","text":"Lucifer was called the morning star. He wanted to climb above God's throne and be like the Most High. That desire to be on top is where sin begins."},{"ref":"Revelation 12:7-9","title":"War in Heaven","text":"Michael and his angels fought the dragon. The dragon lost his place in heaven and was thrown down to the earth. He is called the devil, or Satan, who leads the whole world astray."},{"ref":"Ezekiel 28:13-15","title":"Blameless Until Wickedness Was Found","text":"This passage describes a guardian cherub who was blameless from the day he was created. Wickedness was found in him later, not from the start."},{"ref":"Genesis 1:26, 27, 31","title":"Made in God's Image","text":"God made people in His image, male and female. When He looked at everything He had made, it was very good."},{"ref":"Genesis 2:1-3","title":"The First Sabbath","text":"God finished His work and rested on the seventh day. He blessed that day and made it holy, so rest existed before sin ever showed up."}],"punch":[{"name":"Fearfully made","ref":"Psalm 139:14-16","text":"You are fearfully and wonderfully made. God saw your unformed body and wrote your days in His book before one of them even came to be."},{"name":"Stay alert","ref":"1 Peter 5:8","text":"The enemy prowls around like a roaring lion. Being alert means you do not let your guard down, especially when something feels too good to be true."},{"name":"Chosen before the world","ref":"Ephesians 1:3, 4","text":"God chose you in Christ before the world was created. Your worth does not come from grades, likes, or what people think of you."},{"name":"Life to the full","ref":"John 10:10","text":"The thief comes only to steal, kill, and destroy. Jesus came so that you can have life to the full."}],"talk":["Who in your life would be the hardest person to explain why God let sin happen to? Why would it be hard?","What do you think it means to be made in the image of God? Why does that matter when you look at yourself in the mirror?","What do you think is more important to understand: why God let sin continue, or what He was thinking when He created the world and humanity? Explain.","Underline the verse you think is the most important part of the story. Why did you choose that one?"],"think":[{"text":"God made people in His image, so every person has real worth.","answer":"A","why":"Genesis 1:26, 27 says God created mankind in His own image. Your value comes from who made you, not from how well you perform."},{"text":"God made Satan evil from the very start.","answer":"D","why":"Ezekiel 28:15 says he was blameless in his ways from the day he was created, until wickedness was found in him."},{"text":"Lucifer's fall started with pride, when he wanted to make himself like the Most High.","answer":"A","why":"Isaiah 14:13, 14 records him saying he would ascend above the stars and make himself like the Most High."},{"text":"God forced everyone to love and obey Him so that sin could never happen.","answer":"D","why":"The Flashlight quote says God takes no pleasure in forced obedience. He grants freedom of will so that service is voluntary."},{"text":"Some parts of how sin began may stay a mystery for now.","answer":"A","why":"The lesson says the information about how sin began is limited, and some parts of the story are still hard to understand."},{"text":"God could have stopped sin right away, and I am not totally sure why He didn't.","answer":"NS","why":"The lesson calls this one of the most challenging questions Christians ask. It is okay to say you are still working it out."}],"challenges":[{"topic":"School","title":"The blame game","scenario":"Your group project goes off the rails. One classmate says it was never their fault and posts in the group chat that everyone else messed up. What do you do?","options":["Blame them back in the group chat so everyone sees","Quietly redo the whole project so nobody can mess it up again","Calmly say you want to fix it together and suggest one thing you can own","Ignore it and hope the teacher never finds out"],"hint":{"text":"Pride is where the first fall started. Honesty and humility go a different way.","ref":"Isaiah 14:13, 14"},"ask":"Which option sounds most like humility to you, and why?"},{"topic":"Social media","title":"Too many compliments","scenario":"A new account keeps messaging you that you are the best and that your family and church friends just don't get you. It feels good, but something feels off. What is your move?","options":["Enjoy the compliments and keep scrolling","Notice the pattern, step back, and talk to someone you trust","Send them your private info so they keep being nice","Reply with the same kind of flattery to see what happens"],"hint":{"text":"Satan can use flattery and deceit to pull people away. Stay alert.","ref":"1 Peter 5:8"},"ask":"What clues would tell you that a voice is using flattery to pull you away from people who love you?"},{"topic":"Friends","title":"Forced or free?","scenario":"Your friend only comes to youth group because their parents make them. They look bored and annoyed. You want them to see God in a real, free way. What do you say?","options":["Tell them they're doomed if they don't change","Share how God invites you freely and ask what they're curious about","Make them promise to come every single week","Say nothing, because it's not your problem"],"hint":{"text":"God takes no pleasure in forced obedience. He gives freedom of will.","ref":"Patriarchs and Prophets, p. 34"},"ask":"Why does freedom matter for real love?"}],"plan":[{"day":"Mon","text":"Read Isaiah 14:12-14. Write down one place where you see pride creeping into your own day."},{"day":"Tue","text":"Read Ephesians 1:3, 4. Name one thing about your worth that is already settled in Christ, not in your grades or likes."},{"day":"Wed","text":"Read Psalm 19:14. Paraphrase one verse from Punch Lines in your own words, without the big church words."},{"day":"Thu","text":"Read Genesis 1:26, 27. Text one friend something true about how God made them."},{"day":"Fri","text":"Do one act of free, joyful service this week that nobody asked you to do."}],"quiz":[{"id":1,"q":"Which passage describes the war in heaven and the dragon being thrown down?","options":["Isaiah 14:12-14","Revelation 12:7-9","Genesis 1:26, 27","Psalm 139:14-16"],"answer":1,"why":"Revelation 12:7-9 describes Michael and his angels fighting the dragon, who was hurled down to the earth."},{"id":2,"q":"What kind of service does God desire from His creatures?","options":["Forced obedience","Fear of punishment","Service of love that springs from an appreciation of His character","Service that is never their choice"],"answer":2,"why":"The Flashlight quote says God desires the service of love and grants freedom of will so that service is voluntary."},{"id":3,"q":"According to Did You Know, what could only Satan use?","options":["Truth and righteousness","Flattery and deceit","Free will","The word of God"],"answer":1,"why":"God could only use means consistent with truth and righteousness. Satan could use flattery and deceit."},{"id":4,"q":"What does Genesis 1:26, 27 say about human beings?","options":["We were made in God's image","We came from the dragon","We were made after the Sabbath","We are angels in disguise"],"answer":0,"why":"God created mankind in His own image, male and female, and gave them rule over the creatures."},{"id":5,"q":"What did God do on the seventh day?","options":["He created Lucifer","He rested, blessed the day, and made it holy","Sin entered the world","The war in heaven began"],"answer":1,"why":"Genesis 2:2, 3 says God rested on the seventh day, blessed it, and made it holy."}],"cards":[{"front":"Where did the story of sin begin?","back":"In heaven, with Lucifer, who was created and then chose pride over God's way."},{"front":"What did Lucifer say he would do in Isaiah 14?","back":"He said he would ascend above the stars and make himself like the Most High."},{"front":"Who fought the dragon in the war in heaven?","back":"Michael and his angels (Revelation 12:7-9)."},{"front":"What did God make on day six?","back":"Mankind in His own image, male and female (Genesis 1:26, 27)."},{"front":"What kind of love does God want from us?","back":"Voluntary service that springs from an appreciation of His character."},{"front":"What did God make holy before sin entered the world?","back":"The seventh day. God rested, blessed it, and made it holy (Genesis 2:3)."}],"quotes":[{"t":"God desires from all His creatures the service of love—service that springs from an appreciation of His character.","s":"Patriarchs and Prophets, p. 34"},{"t":"The cross of Calvary, while it declares the law immutable, proclaims to the universe that the wages of sin is death.","s":"The Great Controversy, p. 503"},{"t":"The spotless Son of God took upon Himself the burden of sin.","s":"Ellen G. White, Steps to Christ, p. 13"}],"poster":{"scene":"fallingStar","heading":"Made to Love Freely","lessonLine":"Lesson 1 · The Way of Two Worlds","verse":"Genesis 1:27","footer":"Real Solid Stories · Q1 2027","defaultText":"I was made in God's image. I choose to serve Him freely, out of love.","colors":["#1a0b2e","#5b1a3a","#ffb4a2"]}};
+/* ---------- State ---------- */
+
+const LABEL = { A: "Agree", NS: "Not sure", D: "Disagree" };
+const DEFAULT_POSTER = C.poster.defaultText;
+
+function defaultState() {
+  return { student: { name: "", group: "" }, xp: 0, xpLog: {}, think: {}, thinkChecked: false, challenges: {}, talk: {}, plan: {}, quizFinished: false };
+}
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    const s = Object.assign(defaultState(), saved);
+    s.student = Object.assign({ name: "", group: "" }, saved.student || {});
+    return s;
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: keep working in memory */ }
+}
+let state = loadState();
+
+function award(id, pts) {
+  if (state.xpLog[id]) return;
+  state.xpLog[id] = pts;
+  state.xp += pts;
+  saveState();
+  refreshHeader();
+  toast("+" + pts + " XP");
+}
+
+function level() {
+  return state.xp >= 120 ? "Light-bearer" : state.xp >= 50 ? "Seeker" : "Explorer";
+}
+
+function planDone(i) { return (state.plan[i] || "").trim().length >= 10; }
+function unlockedCount() { return Object.values(state.challenges).filter(c => c && c.hintOpen).length; }
+
+function progress() {
+  const parts = [
+    state.thinkChecked ? 1 : 0,
+    unlockedCount() / C.challenges.length,
+    state.quizFinished ? 1 : 0,
+    C.plan.filter((_, i) => planDone(i)).length / C.plan.length,
+    C.talk.filter((_, i) => (state.talk[i] || "").trim().length > 0).length / C.talk.length
+  ];
+  return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100);
+}
+
+/* ---------- Helpers ---------- */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k in el && typeof v !== "string") el[k] = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+  }
+  for (const kid of kids.flat()) {
+    if (kid === undefined || kid === null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function refreshHeader() {
+  $("#xpPill").textContent = state.xp + " XP";
+  $("#levelPill").textContent = level();
+  $("#progressPill").textContent = progress() + "% done";
+  $("#progressFill").style.width = progress() + "%";
+}
+
+/* ---------- Tabs ---------- */
+
+function showTab(name) {
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  $$(".tab").forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "journal") renderJournal();
+}
+$$(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+/* ---------- Start: identity, quotes and share ---------- */
+
+function updateIdSaved() {
+  const name = state.student.name.trim();
+  $("#idSaved").textContent = name
+    ? "Saved on this device. Thanks, " + name + "!"
+    : "Add your name so your answers can be collected.";
+}
+function syncIdentity() {
+  $("#studentName").value = state.student.name;
+  $("#studentGroup").value = state.student.group;
+  updateIdSaved();
+}
+$("#studentName").addEventListener("input", e => {
+  state.student.name = e.target.value;
+  saveState();
+  updateIdSaved();
+});
+$("#studentGroup").addEventListener("input", e => {
+  state.student.group = e.target.value;
+  saveState();
+});
+
+let quoteIndex = new Date().getDate() % C.quotes.length;
+function showQuote(i) {
+  $("#quoteText").textContent = "\u201C" + C.quotes[i].t + "\u201D";
+  $("#quoteSrc").textContent = C.quotes[i].s;
+}
+$("#quoteBtn").addEventListener("click", () => {
+  quoteIndex = (quoteIndex + 1 + Math.floor(Math.random() * (C.quotes.length - 1))) % C.quotes.length;
+  showQuote(quoteIndex);
+});
+if (navigator.share) {
+  const shareBtn = $("#shareBtn");
+  shareBtn.hidden = false;
+  shareBtn.addEventListener("click", () => {
+    navigator.share({ title: C.title, text: "Check out this study page." }).catch(() => {});
+  });
+}
+
+/* ---------- Story ---------- */
+
+function renderStory() {
+  $("#beats").replaceChildren(...C.beats.map(b =>
+    h("details", { class: "beat" },
+      h("summary", null, b.title, h("span", { class: "ref", text: b.ref })),
+      h("p", { text: b.text })
+    )
+  ));
+
+  $("#punch").replaceChildren(...C.punch.map(p =>
+    h("details", { class: "punch" },
+      h("summary", null, p.name, h("span", { class: "ref", text: p.ref })),
+      h("p", { text: p.text })
+    )
+  ));
+
+  $("#talk").replaceChildren(...C.talk.map((q, i) => {
+    const saved = h("p", { class: "saved", text: "" });
+    const ta = h("textarea", {
+      rows: 3, maxLength: 500, placeholder: "Your thoughts...", "aria-label": "Talk it out answer " + (i + 1),
+      oninput: e => {
+        state.talk[i] = e.target.value;
+        saveState();
+        saved.textContent = "Saved";
+        if (e.target.value.trim().length >= 20) award("talk" + i, 5);
+        refreshHeader();
+      }
+    });
+    ta.value = state.talk[i] || "";
+    return h("div", { class: "card" }, h("p", { class: "stmt", text: (i + 1) + ". " + q }), ta, saved);
+  }));
+}
+
+/* ---------- Think ---------- */
+
+function renderThinkSummary() {
+  const box = $("#thinkSummary");
+  if (!state.thinkChecked) { box.hidden = true; return; }
+  const matched = C.think.filter((t, i) => state.think[i] === t.answer).length;
+  box.hidden = false;
+  box.replaceChildren(
+    h("h3", { text: "You matched the lesson on " + matched + " of " + C.think.length }),
+    h("p", { class: "muted", text: matched === C.think.length
+      ? "Nice. Now explain one of these to a friend."
+      : "Different views are fine. The reasons below show the lesson's thinking." })
+  );
+}
+
+function renderThink() {
+  $("#thinkList").replaceChildren(...C.think.map((t, i) => {
+    const cur = state.think[i];
+    const kids = [
+      h("p", { class: "stmt", text: (i + 1) + ". " + t.text }),
+      h("div", { class: "seg" }, ["A", "NS", "D"].map(k =>
+        h("button", {
+          class: "seg-btn" + (cur === k ? " on" : ""),
+          type: "button",
+          "aria-pressed": String(cur === k),
+          text: LABEL[k],
+          onclick: () => { state.think[i] = k; saveState(); renderThink(); }
+        })
+      ))
+    ];
+    if (state.thinkChecked) {
+      kids.push(h("div", { class: "why" },
+        h("strong", { text: cur === t.answer ? "Same as the lesson." : "Different from the lesson view." }),
+        h("p", { text: "Lesson view: " + LABEL[t.answer] + ". " + t.why })
+      ));
+    }
+    return h("div", { class: "card" }, kids);
+  }));
+
+  const answered = C.think.filter((_, i) => state.think[i]).length;
+  $("#checkThink").disabled = answered < C.think.length;
+  renderThinkSummary();
+}
+
+$("#checkThink").addEventListener("click", () => {
+  state.thinkChecked = true;
+  saveState();
+  if (C.think.every((t, i) => state.think[i] === t.answer)) award("think", 10);
+  renderThink();
+});
+
+/* ---------- Challenges (hidden tips) ---------- */
+
+// Index of the strongest option for each challenge. Only that choice earns XP.
+const CHALLENGE_BEST = [2, 1, 1];
+
+function challengeCard(c, i) {
+  const s = state.challenges[i] || (state.challenges[i] = {});
+  const ready = () => s.choice !== undefined && (s.reason || "").trim().length >= 15;
+
+  const hintBtn = h("button", {
+    class: "btn",
+    type: "button",
+    text: s.hintOpen ? "Tip unlocked" : "Unlock my Bible tip",
+    disabled: s.hintOpen || !ready(),
+    onclick: () => {
+      s.hintOpen = true;
+      saveState();
+      if (s.choice === CHALLENGE_BEST[i]) award("challenge" + i, 15);
+      renderChallenges();
+    }
+  });
+
+  const reason = h("textarea", {
+    rows: 3, maxLength: 400, placeholder: "Why? Write at least 15 characters in your own words.", "aria-label": "Your reason",
+    oninput: e => {
+      s.reason = e.target.value;
+      saveState();
+      hintBtn.disabled = s.hintOpen || !ready();
+    }
+  });
+  reason.value = s.reason || "";
+
+  const hintArea = s.hintOpen
+    ? h("div", { class: "hint" },
+        h("strong", { text: "Bible tip" }),
+        h("p", { text: c.hint.text }),
+        h("cite", { text: c.hint.ref }),
+        h("p", { class: "ask", text: "Ask yourself: " + c.ask })
+      )
+    : h("p", { class: "locked", text: "Tip hidden. Pick an option and explain your reason to unlock it." });
+
+  return h("article", { class: "card challenge" },
+    h("span", { class: "tag", text: c.topic }),
+    h("h3", { text: (i + 1) + ". " + c.title }),
+    h("p", { class: "scenario", text: c.scenario }),
+    h("div", { class: "opts" }, c.options.map((o, j) =>
+      h("button", {
+        class: "opt" + (s.choice === j ? " on" : ""),
+        type: "button",
+        "aria-pressed": String(s.choice === j),
+        text: o,
+        onclick: () => { s.choice = j; saveState(); renderChallenges(); }
+      })
+    )),
+    reason,
+    hintBtn,
+    hintArea
+  );
+}
+
+function renderChallenges() {
+  $("#challengeList").replaceChildren(...C.challenges.map((c, i) => challengeCard(c, i)));
+  $("#challengeCount").textContent = unlockedCount() + " / " + C.challenges.length + " tips unlocked";
+  refreshHeader();
+}
+
+/* ---------- Study: quiz ---------- */
+
+let quiz = { order: [], pos: 0, score: 0, picked: null };
+
+function startQuiz() {
+  quiz = { order: shuffle(C.quiz.map((_, i) => i)), pos: 0, score: 0, picked: null };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = $("#quizBox");
+  const n = quiz.order.length;
+  if (quiz.pos >= n) {
+    box.replaceChildren(
+      h("h3", { text: "You scored " + quiz.score + " / " + n }),
+      h("p", { class: "muted", text: quiz.score === n ? "Perfect. You're ready for the discussion." : "Re-read the Story tab, then run it again." }),
+      h("button", { class: "btn", type: "button", text: "Try again", onclick: startQuiz })
+    );
+    return;
+  }
+  const q = C.quiz[quiz.order[quiz.pos]];
+  const opts = q.options.map((o, j) => {
+    let cls = "opt";
+    if (quiz.picked !== null) {
+      if (j === q.answer) cls += " ok";
+      else if (j === quiz.picked) cls += " bad";
+    }
+    return h("button", { class: cls, type: "button", text: o, disabled: quiz.picked !== null, onclick: () => answerQuiz(j) });
+  });
+  const kids = [
+    h("p", { class: "muted", text: "Question " + (quiz.pos + 1) + " of " + n }),
+    h("h3", { text: q.q }),
+    h("div", { class: "opts" }, opts)
+  ];
+  if (quiz.picked !== null) {
+    const right = quiz.picked === q.answer;
+    kids.push(
+      h("p", { class: "feedback " + (right ? "good" : "miss"), text: (right ? "Correct! " : "Not quite. ") + q.why }),
+      h("button", { class: "btn", type: "button", text: quiz.pos + 1 === n ? "See my score" : "Next question", onclick: nextQuiz })
+    );
+  }
+  box.replaceChildren(...kids);
+}
+
+function answerQuiz(j) {
+  const q = C.quiz[quiz.order[quiz.pos]];
+  quiz.picked = j;
+  if (j === q.answer) {
+    quiz.score++;
+    if (!state.quizFinished) award("quiz" + q.id, 5);
+  }
+  renderQuiz();
+}
+
+function nextQuiz() {
+  quiz.pos++;
+  quiz.picked = null;
+  if (quiz.pos >= quiz.order.length && !state.quizFinished) {
+    state.quizFinished = true;
+    saveState();
+    if (quiz.score === quiz.order.length) award("quizDone", 20);
+  }
+  renderQuiz();
+  refreshHeader();
+}
+
+/* ---------- Study: flashcards ---------- */
+
+let fc = { order: C.cards.map((_, i) => i), pos: 0 };
+
+function renderCard() {
+  const c = C.cards[fc.order[fc.pos]];
+  const el = $("#flash");
+  el.classList.remove("flipped");
+  $(".front", el).textContent = c.front;
+  $(".back", el).textContent = c.back;
+  $("#cardCount").textContent = (fc.pos + 1) + " / " + C.cards.length;
+}
+
+function flipCard() { $("#flash").classList.toggle("flipped"); }
+$("#flash").addEventListener("click", flipCard);
+$("#flash").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
+});
+$("#prevCard").addEventListener("click", () => { fc.pos = (fc.pos - 1 + C.cards.length) % C.cards.length; renderCard(); });
+$("#nextCard").addEventListener("click", () => { fc.pos = (fc.pos + 1) % C.cards.length; renderCard(); });
+$("#shuffleCards").addEventListener("click", () => { fc.order = shuffle(fc.order); fc.pos = 0; renderCard(); });
+
+/* ---------- Journal ---------- */
+
+function answeredChallenges() {
+  return C.challenges
+    .map((c, i) => ({ c, i, s: state.challenges[i] || {} }))
+    .filter(x => (x.s.reason || "").trim().length > 0);
+}
+
+function renderJournal() {
+  $("#planList").replaceChildren(...C.plan.map((p, i) => {
+    const ta = h("textarea", {
+      rows: 2, maxLength: 300, placeholder: "Your answer...", "aria-label": p.day + " reflection",
+      oninput: e => {
+        state.plan[i] = e.target.value;
+        saveState();
+        if (planDone(i)) award("plan" + i, 5);
+        refreshHeader();
+      }
+    });
+    ta.value = state.plan[i] || "";
+    return h("div", { class: "card plan-item" }, h("strong", { text: p.day + " · " + p.text }), ta);
+  }));
+
+  const answers = answeredChallenges();
+  const talkAnswers = C.talk.map((q, i) => ({ q, a: (state.talk[i] || "").trim() })).filter(x => x.a);
+  const list = [
+    ...answers.map(x => h("div", { class: "card" },
+      h("h4", { text: x.c.title }),
+      h("p", { class: "muted", text: x.s.choice !== undefined ? "My pick: " + x.c.options[x.s.choice] : "No pick yet" }),
+      h("p", { text: x.s.reason })
+    )),
+    ...talkAnswers.map(x => h("div", { class: "card" },
+      h("h4", { text: "Talk it out" }),
+      h("p", { class: "muted", text: x.q }),
+      h("p", { text: x.a })
+    ))
+  ];
+  $("#answerList").replaceChildren(...(list.length ? list : [h("p", { class: "muted", text: "Nothing yet. Your answers show up here." })]));
+
+  const sel = $("#posterSource");
+  const current = sel.value;
+  sel.replaceChildren(
+    h("option", { value: "", text: "Write my own" }),
+    ...answers.map(x => h("option", { value: x.s.reason, text: x.c.title }))
+  );
+  if ([...sel.options].some(o => o.value === current)) sel.value = current;
+}
+
+$("#posterSource").addEventListener("change", e => {
+  if (e.target.value) $("#posterText").value = e.target.value;
+});
+
+function wrapText(g, text, x, y, maxW, lh, maxLines) {
+  const words = text.split(/\s+/);
+  let line = "";
+  let lines = [];
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (g.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "...";
+  }
+  lines.forEach((l, i) => g.fillText(l, x, y + i * lh));
+  return y + lines.length * lh;
+}
+
+function makePoster(text) {
+  const c = $("#posterCanvas");
+  const g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  drawPosterScene(g, W, H, C.poster.scene);
+
+  g.textAlign = "center";
+  g.fillStyle = "#ffffff";
+  g.font = "bold 96px system-ui, sans-serif";
+  g.fillText(C.poster.heading, W / 2, 220);
+  g.fillStyle = "#ffd166";
+  g.font = "600 42px system-ui, sans-serif";
+  g.fillText(C.poster.lessonLine, W / 2, 300);
+
+  g.fillStyle = "#ffffff";
+  g.font = "500 56px system-ui, sans-serif";
+  wrapText(g, "\u201C" + text + "\u201D", W / 2, 470, 880, 76, 8);
+
+  g.fillStyle = "#ffd166";
+  g.font = "600 40px system-ui, sans-serif";
+  g.fillText(C.poster.verse, W / 2, 1230);
+  g.fillStyle = "#ffffff";
+  g.font = "30px system-ui, sans-serif";
+  g.fillText(C.poster.footer, W / 2, 1290);
+
+  $("#posterWrap").hidden = false;
+  $("#posterDownload").href = c.toDataURL("image/png");
+}
+
+$("#makePoster").addEventListener("click", () => {
+  const text = $("#posterText").value.trim() || DEFAULT_POSTER;
+  makePoster(text);
+});
+
+/* ---------- Export and reset ---------- */
+
+function journalText() {
+  const name = state.student.name.trim();
+  const group = state.student.group.trim();
+  const lines = [
+    "Student: " + name,
+    "Group: " + (group || "-"),
+    "Lesson: " + C.poster.lessonLine + " (" + C.date + ")",
+    "",
+    "Challenges:"
+  ];
+  answeredChallenges().forEach(x => {
+    const pick = x.s.choice !== undefined ? x.c.options[x.s.choice] : "no pick";
+    lines.push("- " + x.c.title + " | " + pick + " | " + x.s.reason.trim());
+  });
+  lines.push("", "Talk it out:");
+  C.talk.forEach((q, i) => {
+    const a = (state.talk[i] || "").trim();
+    if (a) lines.push("- " + q, "  " + a);
+  });
+  lines.push("", "Week plan:");
+  C.plan.forEach((p, i) => {
+    const a = (state.plan[i] || "").trim();
+    if (a) lines.push("- " + p.day + ": " + a);
+  });
+  return lines.join("\n");
+}
+
+$("#showNotes").addEventListener("click", () => {
+  if (!state.student.name.trim()) {
+    toast("Add your name first");
+    $("#studentName").focus();
+    return;
+  }
+  const box = $("#notesOut");
+  box.value = journalText();
+  box.hidden = false;
+  $("#copyNotes").hidden = false;
+  box.focus();
+  box.select();
+});
+
+$("#copyNotes").addEventListener("click", () => {
+  const box = $("#notesOut");
+  box.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(box.value).then(() => toast("Copied"), () => toast("Press Ctrl+C to copy"));
+  } else {
+    toast("Press Ctrl+C to copy");
+  }
+});
+
+$("#resetAll").addEventListener("click", () => {
+  if (!confirm("Reset all your name, XP, answers, notes and progress?")) return;
+  // Reset keeps half of the XP from the first attempt and blocks re-earning the same items.
+  const firstAttemptXp = state.firstAttemptXp !== undefined ? state.firstAttemptXp : state.xp;
+  const earnedLog = state.xpLog;
+  state = defaultState();
+  state.firstAttemptXp = firstAttemptXp;
+  state.xp = Math.floor(firstAttemptXp / 2);
+  state.xpLog = earnedLog;
+  saveState();
+  $("#notesOut").hidden = true;
+  $("#copyNotes").hidden = true;
+  $("#posterWrap").hidden = true;
+  syncIdentity();
+  renderAll();
+  toast("Progress reset");
+});
+
+/* ---------- Init ---------- */
+
+function renderAll() {
+  renderStory();
+  renderThink();
+  renderChallenges();
+  startQuiz();
+  renderCard();
+  renderJournal();
+  refreshHeader();
+}
+
+syncIdentity();
+showQuote(quoteIndex);
+renderAll();
+
+/* ---------- Animated starfield ---------- */
+
+const canvas = $("#stars");
+const ctx = canvas.getContext("2d");
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stars = [];
+
+function sizeStars() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const count = Math.min(160, Math.round(canvas.width * canvas.height / 9000));
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.4 + 0.2,
+    s: Math.random() * 0.02 + 0.005,
+    p: Math.random() * Math.PI * 2
+  }));
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ffffff";
+  for (const s of stars) {
+    ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t / 1000 * s.s * 40 + s.p));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (!reduceMotion) requestAnimationFrame(drawStars);
+}
+
+sizeStars();
+window.addEventListener("resize", sizeStars);
+requestAnimationFrame(drawStars);
+
+})();
+</script>
+<script src="poster-scenes.js"></script>
+</body>
+</html>

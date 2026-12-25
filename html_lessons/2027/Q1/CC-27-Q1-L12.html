@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd166">
+<meta name="description" content="Lesson 12: Struggle by a Stream. Q1 2027 interactive study page for teens. Works offline on any phone.">
+<title>Lesson 12 · Struggle by a Stream</title>
+<style>
+  :root {
+    --navy: #0b1026;
+    --violet: #2a1b6e;
+    --gold: #ffd166;
+    --accent: #7cf5ff;
+    --text: #f4f6ff;
+    --muted: #b9bfd9;
+    --card: rgba(255, 255, 255, 0.07);
+    --line: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(165deg, var(--navy) 0%, var(--violet) 100%) fixed;
+    min-height: 100vh;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  header.top {
+    position: sticky; top: 0; z-index: 5;
+    padding: 14px 16px 10px;
+    background: rgba(11, 16, 38, 0.85);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  header h1 { margin: 2px 0 8px; font-size: 22px; line-height: 1.2; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line);
+  }
+  .pill.gold { color: var(--gold); }
+  .bar { height: 6px; margin-top: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+  #progressFill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.6s ease; }
+
+  main { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; padding: 14px 14px 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade 0.35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .panel h2 { font-size: 24px; margin: 8px 2px 4px; }
+  .panel h3 { font-size: 18px; margin: 22px 2px 10px; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 2px 12px; }
+  .stack { display: grid; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-bottom: 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .stack > .card { margin-bottom: 0; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--navy); background: var(--accent); padding: 3px 9px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .card h3 { margin-top: 0; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  blockquote { margin: 6px 0; font-size: 17px; line-height: 1.5; font-style: italic; }
+  cite { display: block; font-size: 14px; color: var(--gold); font-style: normal; font-weight: 600; margin-top: 4px; }
+  p { line-height: 1.55; }
+  .stmt { font-size: 17px; font-weight: 600; margin: 0 0 12px; line-height: 1.4; }
+
+  /* Hero and images */
+  figure.art { margin: 0 0 14px; }
+  figure.art svg { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .tw { animation: twinkle 3s ease-in-out infinite; }
+  .flow { stroke-dasharray: 10 8; animation: flow 1.6s linear infinite; }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes flow { to { stroke-dashoffset: -36; } }
+  @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+  /* Buttons and inputs */
+  .btn {
+    display: inline-block; min-height: 44px; padding: 11px 18px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), #ff9f7a); color: #1b1026;
+    font: 700 16px system-ui, sans-serif; cursor: pointer; text-decoration: none; text-align: center;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 12px 0; }
+  textarea {
+    width: 100%; margin: 8px 0; padding: 12px; border-radius: 14px; resize: vertical;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line);
+    font: 16px system-ui, sans-serif; /* 16px stops iOS zoom */
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  select {
+    width: 100%; min-height: 44px; padding: 10px; border-radius: 14px; margin: 8px 0;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line); font: 16px system-ui, sans-serif;
+  }
+  .opts { display: grid; gap: 8px; margin: 10px 0; }
+  .opt {
+    width: 100%; min-height: 44px; padding: 12px 14px; text-align: left; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--text);
+    font: 16px system-ui, sans-serif; cursor: pointer;
+  }
+  .opt.on { border-color: var(--gold); background: rgba(255, 209, 102, 0.15); }
+  .opt.ok { border-color: #5ef0a0; background: rgba(94, 240, 160, 0.16); }
+  .opt.bad { border-color: #ff7a8a; background: rgba(255, 122, 138, 0.16); }
+  .opt:disabled { cursor: default; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg-btn {
+    min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06); color: var(--text); font: 600 15px system-ui, sans-serif; cursor: pointer;
+  }
+  .seg-btn.on { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+  .why { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: rgba(124, 245, 255, 0.08); border-radius: 10px; }
+  .why p { margin: 4px 0 0; font-size: 15px; }
+
+  /* Story details */
+  details.beat, details.punch {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  }
+  details summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: " +"; color: var(--gold); }
+  details[open] summary::after { content: " –"; }
+  details p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .ref { display: block; font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+  .did-know { border-color: rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.07); }
+  .saved { font-size: 13px; color: #5ef0a0; min-height: 18px; margin: 0; }
+
+  /* Challenges */
+  .hint { margin-top: 10px; padding: 12px 14px; border-left: 4px solid var(--gold); background: rgba(255, 209, 102, 0.1); border-radius: 12px; }
+  .hint p { margin: 6px 0; }
+  .hint .ask { color: var(--muted); font-size: 15px; }
+  .locked {
+    margin: 10px 0 0; padding: 12px; text-align: center; font-size: 14px; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: 12px;
+  }
+  .scenario { font-size: 16px; margin: 0 0 4px; }
+  .challenge .btn { width: 100%; margin-top: 4px; }
+
+  /* Quiz and flashcards */
+  .feedback { padding: 10px 12px; border-radius: 12px; font-size: 15px; }
+  .feedback.good { background: rgba(94, 240, 160, 0.14); }
+  .feedback.miss { background: rgba(255, 122, 138, 0.14); }
+  .flashcard { perspective: 1000px; cursor: pointer; margin-bottom: 4px; }
+  .flash-inner { position: relative; min-height: 190px; transition: transform 0.55s; transform-style: preserve-3d; }
+  .flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 20px; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    font-size: 17px; line-height: 1.45; border: 1px solid var(--line);
+  }
+  .front { background: linear-gradient(135deg, #3d2a86, #1b1450); font-size: 22px; font-weight: 800; color: var(--gold); }
+  .back { background: linear-gradient(135deg, #0f6b7a, #1b1450); transform: rotateY(180deg); }
+
+  /* Journal and poster */
+  .plan-item strong { display: block; margin-bottom: 4px; }
+  #posterWrap { margin-top: 12px; }
+  #posterCanvas { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto 12px; border-radius: 16px; border: 1px solid var(--line); }
+  #posterWrap .btn { display: block; width: 100%; }
+  #notesOut { font-size: 14px; }
+
+  /* Bottom tab bar */
+  nav.tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(11, 16, 38, 0.94); border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .tab {
+    flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: transparent;
+    color: var(--muted); font: 700 12px system-ui, sans-serif; cursor: pointer;
+  }
+  .tab.active { color: var(--navy); background: var(--gold); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 20;
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: 0.3s;
+    background: var(--gold); color: #1b1026; font-weight: 800; padding: 10px 18px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  .field { display: block; margin: 10px 0; font-size: 15px; color: var(--muted); }
+  .field input {
+    display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 10px 12px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.28); color: var(--text); border: 1px solid var(--line); font: 16px system-ui, sans-serif;
+  }
+  .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .id-card { border-color: rgba(124, 245, 255, 0.45); }
+  .export-tools .btn { width: 100%; margin-top: 10px; }
+
+  :root { --accent: #ffd166; }
+  body { background: linear-gradient(165deg, #1b1446 0%, #3b2a7a 55%, #f08a5d 100%) fixed; }
+  </style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<noscript><p style="padding:20px">This page needs JavaScript turned on.</p></noscript>
+
+<header class="top">
+  <span class="kicker">Real Solid Stories · Q1 2027 · Lesson 12</span> <a href="../../../index.html" style="color:var(--gold)">← Back to home</a>
+  <h1>Struggle by a Stream</h1>
+  <div class="stats">
+    <span class="pill" id="levelPill">Explorer</span>
+    <span class="pill gold" id="xpPill">0 XP</span>
+    <span class="pill" id="progressPill">0% done</span>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="progressFill"></span></div>
+</header>
+
+<main>
+
+  <!-- START -->
+  <section class="panel active" id="tab-start" aria-label="Start">
+    <div class="card id-card">
+      <span class="tag">Who is studying?</span>
+      <p class="muted" style="margin-top:0">Type your name so your answers can be collected. Everything saves on this device.</p>
+      <label class="field" for="studentName">Name
+        <input id="studentName" type="text" maxlength="60" autocomplete="name" placeholder="Your first and last name">
+      </label>
+      <label class="field" for="studentGroup">Group or class (optional)
+        <input id="studentGroup" type="text" maxlength="60" placeholder="For example: Youth Sabbath School, Room 4">
+      </label>
+      <p class="saved" id="idSaved"></p>
+    </div>
+
+    <figure class="art">
+<svg viewBox="0 0 400 240" role="img" aria-label="A glowing ladder reaches from a stone at night up to a bright sky with angels moving along it"><style>@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}.s{animation:tw 2.4s ease-in-out infinite}.a{animation:bob 2s ease-in-out infinite alternate}</style><rect width="400" height="240" fill="#1b1446"/><circle cx="330" cy="48" r="60" fill="#3b2a7a"/><circle cx="330" cy="48" r="24" fill="#ffd166"/><circle cx="40" cy="40" r="2" fill="#fff" class="s"/><circle cx="90" cy="90" r="1.6" fill="#fff" class="s"/><circle cx="150" cy="30" r="2" fill="#fff" class="s"/><circle cx="260" cy="110" r="1.6" fill="#fff" class="s"/><circle cx="60" cy="150" r="1.8" fill="#fff" class="s"/><line x1="182" y1="40" x2="182" y2="196" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><line x1="218" y1="40" x2="218" y2="196" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><g stroke="#ffd166" stroke-width="4" stroke-linecap="round"><line x1="182" y1="62" x2="218" y2="62"/><line x1="182" y1="86" x2="218" y2="86"/><line x1="182" y1="110" x2="218" y2="110"/><line x1="182" y1="134" x2="218" y2="134"/><line x1="182" y1="158" x2="218" y2="158"/><line x1="182" y1="182" x2="218" y2="182"/></g><g class="a"><ellipse cx="150" cy="78" rx="9" ry="6" fill="#f7f3ff"/><path d="M141 76 Q130 62 138 84 Z" fill="#f7f3ff"/></g><g class="a" style="animation-delay:-1s"><ellipse cx="250" cy="122" rx="9" ry="6" fill="#f7f3ff"/><path d="M259 120 Q270 106 262 128 Z" fill="#f7f3ff"/></g><path d="M0 200 Q200 178 400 206 L400 240 L0 240 Z" fill="#2c2160"/><ellipse cx="200" cy="206" rx="34" ry="12" fill="#6b5b95"/><ellipse cx="200" cy="200" rx="20" ry="7" fill="#f08a5d"/></svg>
+<figcaption>A ladder of light links a stone pillow with the sky.</figcaption>
+</figure>
+
+    <div class="card">
+      <span class="tag">Big question</span>
+      <h2 style="margin:4px 0 8px;font-size:22px">Can God still bless you when you wrestle with Him?</h2>
+      <p>Jacob had a dream about a ladder to heaven, then spent years in a messy family drama, then fought a man all night by a stream. Spoiler: God stayed with him the whole time. This lesson is about holding on to God when life feels like a fight.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Key text</span>
+      <blockquote>I am the Lord, the God of your father Abraham and the God of Isaac. . . . I am with you and will watch over you wherever you go, and I will bring you back to this land. I will not leave you until I have done what I have promised you.</blockquote>
+      <cite>Genesis 28:13-15, NIV</cite>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Today's mission</h3>
+      <ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li>Find the moment in Jacob's story where you would have wanted to quit, and say why.</li>
+        <li>Pick one Punch Line verse that you need this week and share it with one person.</li>
+        <li>Write one honest thing you are wrestling with God about, then pray it out.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="tag">Quote</span>
+      <blockquote id="quoteText"></blockquote>
+      <cite id="quoteSrc"></cite>
+      <div class="row">
+        <button class="btn ghost" id="quoteBtn" type="button">Another quote</button>
+        <button class="btn ghost" id="shareBtn" type="button" hidden>Share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="panel" id="tab-story" aria-label="Story">
+    <h2>The Story</h2>
+    <p class="muted">Follow Jacob from a dream on a rock to a fight that lasted until morning. Tap each beat.</p>
+    <figure class="art">
+<svg viewBox="0 0 400 220" role="img" aria-label="Two figures struggle beside a stream under a rising sun"><style>@keyframes flow{0%{transform:translateX(0)}100%{transform:translateX(-30px)}}@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.w{animation:flow 2.5s linear infinite}.t{transform-origin:200px 200px;animation:sway 3s ease-in-out infinite}</style><rect width="400" height="220" fill="#3b2a7a"/><circle cx="330" cy="60" r="34" fill="#ffd166"/><rect x="0" y="150" width="400" height="70" fill="#2c2160"/><path d="M0 160 Q40 150 80 160 T160 160 T240 160 T320 160 T400 160 L400 178 L0 178 Z" fill="#4fb3d9" class="w"/><path d="M-30 176 Q10 166 50 176 T130 176 T210 176 T290 176 T370 176 T450 176 L450 190 L-30 190 Z" fill="#7fd3ea" class="w"/><ellipse cx="90" cy="130" rx="18" ry="6" fill="#6b5b95"/><circle cx="104" cy="118" r="8" fill="#f08a5d"/><circle cx="330" cy="130" r="0" fill="none"/><g class="t"><rect x="180" y="112" width="20" height="50" rx="8" fill="#f7f3ff"/><circle cx="190" cy="100" r="10" fill="#f08a5d"/><path d="M188 96 Q180 90 172 98" stroke="#ffd166" stroke-width="3" fill="none"/></g><g class="t" style="animation-delay:-1.5s"><rect x="218" y="112" width="20" height="50" rx="8" fill="#ffd166"/><circle cx="228" cy="100" r="10" fill="#f08a5d"/></g><path d="M170 162 L210 162" stroke="#b9a7ff" stroke-width="4" stroke-linecap="round"/></svg>
+<figcaption>Jacob holds on by the stream until daybreak.</figcaption>
+</figure>
+
+    <div id="beats" class="stack"></div>
+
+    <h3>Punch Lines</h3>
+    <p class="muted">Tap to reveal each one.</p>
+    <div id="punch" class="stack"></div>
+
+    <div class="card did-know" style="margin-top:14px">
+      <span class="tag">Did you know?</span>
+      <blockquote>The place where Jacob had his dream of the ladder with angels descending and ascending to heaven was named Bethel. It means 'house of God.'</blockquote>
+      <cite>Genesis 28:19</cite>
+    </div>
+
+    <h3>Talk it out</h3>
+    <p class="muted">Write your thoughts. They save automatically on your phone.</p>
+    <div id="talk" class="stack"></div>
+  </section>
+
+  <!-- THINK -->
+  <section class="panel" id="tab-think" aria-label="What do you think">
+    <h2>What Do You Think?</h2>
+    <p class="muted">Pick Agree, Not sure, or Disagree for each statement. Then check your thinking.</p>
+    <figure class="art">
+<svg viewBox="0 0 400 200" role="img" aria-label="A winding road leads toward a sunrise over hills and a single tree that sways"><style>@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes drift{0%{transform:translateX(-10px)}100%{transform:translateX(10px)}}.tr{transform-origin:300px 160px;animation:sway 3.5s ease-in-out infinite}.c{animation:drift 6s ease-in-out infinite alternate}</style><rect width="400" height="200" fill="#f08a5d"/><circle cx="200" cy="150" r="70" fill="#ffd166"/><path d="M0 150 Q100 120 200 150 T400 150 L400 200 L0 200 Z" fill="#3b2a7a"/><path d="M160 200 Q190 160 220 170 Q200 180 210 200 Z" fill="#2c2160"/><path d="M180 200 Q200 170 240 185" stroke="#ffd166" stroke-width="5" fill="none" stroke-dasharray="4 6"/><g class="tr"><rect x="296" y="110" width="8" height="50" fill="#2c2160"/><circle cx="300" cy="100" r="22" fill="#4fb3d9"/></g><g class="c"><ellipse cx="70" cy="50" rx="22" ry="8" fill="#fff"/><ellipse cx="90" cy="46" rx="14" ry="8" fill="#fff"/></g></svg>
+<figcaption>Stay on the road. Morning comes.</figcaption>
+</figure>
+    <div id="thinkList" class="stack"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="checkThink" type="button" disabled>Check my thinking</button>
+    </div>
+    <div id="thinkSummary" class="card" hidden></div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="panel" id="tab-challenge" aria-label="Challenges">
+    <h2>Real-Life Challenges</h2>
+    <p class="muted">Pick an answer and explain why in at least 15 characters. Then the Bible tip unlocks. No fake answers, just honest ones.</p>
+    <p><span class="pill gold" id="challengeCount"></span></p>
+    <div id="challengeList" class="stack"></div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="panel" id="tab-study" aria-label="Study mode">
+    <h2>Study Mode</h2>
+    <h3>Quiz</h3>
+    <div class="card" id="quizBox"></div>
+
+    <h3>Flashcards</h3>
+    <div class="card">
+      <div class="flashcard" id="flash" role="button" tabindex="0" aria-label="Flip flashcard">
+        <div class="flash-inner">
+          <div class="face front"></div>
+          <div class="face back"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="prevCard" type="button">Prev</button>
+        <span class="muted" id="cardCount" style="margin:0"></span>
+        <button class="btn ghost" id="nextCard" type="button">Next</button>
+      </div>
+      <button class="btn ghost" id="shuffleCards" type="button" style="width:100%">Shuffle cards</button>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="panel" id="tab-journal" aria-label="Journal">
+    <h2>My Journal</h2>
+    <h3>This week's plan</h3>
+    <p class="muted">Five days of reflections. Write at least 10 characters to earn XP.</p>
+    <div id="planList" class="stack"></div>
+
+    <h3>My answers</h3>
+    <div id="answerList" class="stack"></div>
+
+    <h3>Make my poster</h3>
+    <div class="card">
+      <label class="muted" for="posterSource">Start from one of your answers</label>
+      <select id="posterSource"></select>
+      <textarea id="posterText" rows="4" maxlength="300" aria-label="Poster text"></textarea>
+      <button class="btn" id="makePoster" type="button">Make poster</button>
+      <div id="posterWrap" hidden>
+        <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+        <a class="btn ghost" id="posterDownload" download="lesson-poster.png">Download PNG</a>
+      </div>
+    </div>
+
+    <h3>Export and reset</h3>
+    <div class="card export-tools">
+      <p class="muted" style="margin-top:0">Your name must be filled in before you export. Send the copied notes to your leader.</p>
+      <button class="btn ghost" id="showNotes" type="button" style="width:100%">Show all my notes</button>
+      <textarea id="notesOut" rows="10" readonly hidden></textarea>
+      <button class="btn ghost" id="copyNotes" type="button" hidden>Copy notes</button>
+      <button class="btn ghost" id="resetAll" type="button" style="width:100%;margin-top:10px">Reset everything</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Lesson sections">
+  <button class="tab active" data-tab="start" type="button">Start</button>
+  <button class="tab" data-tab="story" type="button">Story</button>
+  <button class="tab" data-tab="think" type="button">Think</button>
+  <button class="tab" data-tab="challenge" type="button">Challenge</button>
+  <button class="tab" data-tab="study" type="button">Study</button>
+  <button class="tab" data-tab="journal" type="button">Journal</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  const KEY = "cc-27-q1-l12-v1";
+  const C = {"title":"Lesson 12 · Struggle by a Stream","date":"Mar 20, 2027","beats":[{"ref":"Genesis 28:10-15","title":"The dream on a stone pillow","text":"Jacob stops for the night with a stone for a pillow. He dreams of a stairway to heaven with angels going up and down. Then God speaks: \"I am with you and will watch over you wherever you go.\" Jacob wakes up with a promise, not just a dream."},{"ref":"Genesis 29:16-28","title":"Seven years for Rachel, then Leah","text":"Jacob falls in love with Rachel and agrees to work seven years for her. On the wedding night, Laban gives him Leah instead. Jacob is furious. He has to work seven more years to get the woman he wanted."},{"ref":"Genesis 32:24-30","title":"The wrestling match","text":"Jacob is alone, and a man wrestles with him until daybreak. Jacob will not let go until he gets a blessing. He walks away with a hurt hip and a new name for the place: Peniel. He says, \"I saw God face to face, and yet my life was spared.\""},{"ref":"Genesis 28:19","title":"Bethel: house of God","text":"Jacob names the place where he had the dream Bethel, which means house of God. He does not just meet God once. He keeps meeting God in the middle of messy, human stuff."}],"punch":[{"name":"Children of God","ref":"1 John 3:1","text":"\"See what great love the Father has lavished on us, that we should be called children of God! And that is what we are!\""},{"name":"Strength for all things","ref":"Philippians 4:13","text":"\"I can do all this through him who gives me strength.\""},{"name":"Suffering with a purpose","ref":"Romans 5:3-5","text":"\"Suffering produces perseverance; perseverance, character; and character, hope.\""},{"name":"Power in weakness","ref":"2 Corinthians 12:9","text":"\"My grace is sufficient for you, for my power is made perfect in weakness.\""}],"talk":["Jacob got tricked by Laban and still kept working. What is one time you felt tricked or treated unfairly, and how did you handle it?","Have you ever wrestled with God over something you did not want to hear? What did you sense Him saying to you?","Jacob walked away with a limp but also a blessing. Have you ever been changed by a hard experience in a way you did not expect?"],"think":[{"text":"God's promise to Jacob, \"I am with you and will watch over you,\" is meant for people today too.","answer":"A","why":"The Monday reading asks you to hear that promise as God's voice for you, not just for Jacob."},{"text":"Wrestling with God over hard questions means my faith is broken.","answer":"D","why":"Jacob wrestled all night and still got a blessing. Holding on to God in a struggle is part of the story, not the end of it."},{"text":"Only big, dramatic moments can really help me grow.","answer":"D","why":"Ellen White says the soul is trained by faithfulness in the little things. Small daily choices count."},{"text":"Suffering can produce character and hope in my life.","answer":"A","why":"Romans 5:3-5 links suffering to perseverance, character, and hope."},{"text":"I can handle everything on my own without needing God's strength.","answer":"D","why":"Paul says he can do all things through Christ who gives him strength, and God's power is made perfect in weakness."},{"text":"Sometimes I am not sure God is still listening when I keep wrestling with Him in prayer.","answer":"NS","why":"Honest doubt is normal. The lesson says to keep clinging to God and to bring Him the hard stuff, so talk it out with Him and someone you trust."}],"challenges":[{"topic":"School","title":"The unfair grade","scenario":"You worked hard on a project, but your teacher gave you a low grade. You want to send a rude text to a friend about it. What do you do?","options":["Send the text and vent.","Pray, then ask the teacher calmly what you could improve.","Ignore it and stop trying in that class."],"hint":{"text":"Jacob kept working and kept holding on. Persistence beats quitting.","ref":"Romans 5:3-5"},"ask":"What is one honest question you could ask your teacher this week?"},{"topic":"Social media","title":"The comparison scroll","scenario":"You scroll through posts and see friends at a party you were not invited to. You start feeling like God forgot about you. What do you do?","options":["Post something to get attention back.","Close the app, pray, and remember God's promise to watch over you.","Keep scrolling until you feel worse."],"hint":{"text":"God told Jacob, I am with you and will watch over you wherever you go.","ref":"Genesis 28:13-15"},"ask":"When you feel left out, what truth from God can you remind yourself of?"},{"topic":"Friends","title":"The friend who needs a word","scenario":"A friend is going through a rough time and says they feel too weak to keep going. You do not have the perfect words. What do you do?","options":["Tell them to just get over it.","Share a verse that encourages you and offer to pray with them.","Avoid them until they feel better."],"hint":{"text":"Paul found strength when he felt weak. Share what has helped you.","ref":"2 Corinthians 12:9"},"ask":"Which Punch Line verse would you share with this friend, and why?"}],"plan":[{"day":"Mon","text":"Read Genesis 28:13-15 and imagine God saying \"I am with you\" to you. Write down one person who needs to hear that promise."},{"day":"Tue","text":"Text or thank one person who helps you keep your walk with God going."},{"day":"Thu","text":"Read Psalm 50:15. Name one thing you are wrestling with and pray about it for five minutes."},{"day":"Fri","text":"Write one honest sentence about a time God changed you through a hard experience."},{"day":"Sun","text":"Read Genesis 32:30 and ask yourself what God might be trying to tell you through Jacob's story."}],"quiz":[{"id":1,"q":"Who did Jacob see at the top of the ladder in his dream?","options":["Only angels","The Lord, who made him promises","His brother Esau"],"answer":1,"why":"The Lord stood above the ladder and repeated the promise to be with Jacob."},{"id":2,"q":"According to the Flashlight quote, what does the ladder represent?","options":["Jesus, the appointed medium of communication","Laban's wealth","A safe place to hide from Esau"],"answer":0,"why":"Ellen White says the ladder represents Jesus, who connects weak people with God's power."},{"id":3,"q":"What name did Jacob give the place where he wrestled?","options":["Bethel","Peniel","Luz"],"answer":1,"why":"Jacob called the place Peniel because he saw God face to face and his life was spared."},{"id":4,"q":"How many years did Jacob first agree to work for Rachel?","options":["Three","Seven","Ten"],"answer":1,"why":"Jacob said he would work seven years for Rachel. Laban then gave him Leah first."},{"id":5,"q":"According to Romans 5:3-5, what does suffering produce?","options":["Perseverance","Fear","Wealth"],"answer":0,"why":"The passage says suffering produces perseverance, then character, then hope."}],"cards":[{"front":"What is the main promise God gives Jacob?","back":"I am with you and will watch over you wherever you go, and I will bring you back to this land."},{"front":"What does Bethel mean?","back":"House of God."},{"front":"What does the ladder in Jacob's dream represent?","back":"Jesus, the appointed medium of communication between God and people."},{"front":"What does Jacob's wrestling teach about prayer?","back":"Keep holding on. Ellen White says Jacob prevailed because he was persevering and determined."},{"front":"What does Jacob say he saw at the end of the struggle?","back":"God face to face, and yet his life was spared."},{"front":"What does suffering produce, according to Romans 5:3-5?","back":"Perseverance, character, and hope."}],"quotes":[{"t":"Christ connects man in his weakness and helplessness with the source of infinite power","s":"Patriarchs and Prophets, p. 184"},{"t":"Jacob prevailed because he was persevering and determined.","s":"Patriarchs and Prophets, p. 203"},{"t":"Only by faithfulness in the little things can the soul be trained to act with fidelity under larger responsibilities.","s":"Ellen G. White, Christ Objects Lessons, p. 356"}],"poster":{"scene":"stream","heading":"I will not let go until I am blessed","lessonLine":"Lesson 12 · Struggle by a Stream","verse":"Genesis 28:15, NIV","footer":"Real Solid Stories · Q1 2027","defaultText":"I am with you and will watch over you wherever you go.","colors":["#1b1446","#3b2a7a","#ffd166"]}};
+/* ---------- State ---------- */
+
+const LABEL = { A: "Agree", NS: "Not sure", D: "Disagree" };
+const DEFAULT_POSTER = C.poster.defaultText;
+
+function defaultState() {
+  return { student: { name: "", group: "" }, xp: 0, xpLog: {}, think: {}, thinkChecked: false, challenges: {}, talk: {}, plan: {}, quizFinished: false };
+}
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    const s = Object.assign(defaultState(), saved);
+    s.student = Object.assign({ name: "", group: "" }, saved.student || {});
+    return s;
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked: keep working in memory */ }
+}
+let state = loadState();
+
+function award(id, pts) {
+  if (state.xpLog[id]) return;
+  state.xpLog[id] = pts;
+  state.xp += pts;
+  saveState();
+  refreshHeader();
+  toast("+" + pts + " XP");
+}
+
+function level() {
+  return state.xp >= 120 ? "Light-bearer" : state.xp >= 50 ? "Seeker" : "Explorer";
+}
+
+function planDone(i) { return (state.plan[i] || "").trim().length >= 10; }
+function unlockedCount() { return Object.values(state.challenges).filter(c => c && c.hintOpen).length; }
+
+function progress() {
+  const parts = [
+    state.thinkChecked ? 1 : 0,
+    unlockedCount() / C.challenges.length,
+    state.quizFinished ? 1 : 0,
+    C.plan.filter((_, i) => planDone(i)).length / C.plan.length,
+    C.talk.filter((_, i) => (state.talk[i] || "").trim().length > 0).length / C.talk.length
+  ];
+  return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100);
+}
+
+/* ---------- Helpers ---------- */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k in el && typeof v !== "string") el[k] = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+  }
+  for (const kid of kids.flat()) {
+    if (kid === undefined || kid === null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function refreshHeader() {
+  $("#xpPill").textContent = state.xp + " XP";
+  $("#levelPill").textContent = level();
+  $("#progressPill").textContent = progress() + "% done";
+  $("#progressFill").style.width = progress() + "%";
+}
+
+/* ---------- Tabs ---------- */
+
+function showTab(name) {
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  $$(".tab").forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "journal") renderJournal();
+}
+$$(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+/* ---------- Start: identity, quotes and share ---------- */
+
+function updateIdSaved() {
+  const name = state.student.name.trim();
+  $("#idSaved").textContent = name
+    ? "Saved on this device. Thanks, " + name + "!"
+    : "Add your name so your answers can be collected.";
+}
+function syncIdentity() {
+  $("#studentName").value = state.student.name;
+  $("#studentGroup").value = state.student.group;
+  updateIdSaved();
+}
+$("#studentName").addEventListener("input", e => {
+  state.student.name = e.target.value;
+  saveState();
+  updateIdSaved();
+});
+$("#studentGroup").addEventListener("input", e => {
+  state.student.group = e.target.value;
+  saveState();
+});
+
+let quoteIndex = new Date().getDate() % C.quotes.length;
+function showQuote(i) {
+  $("#quoteText").textContent = "\u201C" + C.quotes[i].t + "\u201D";
+  $("#quoteSrc").textContent = C.quotes[i].s;
+}
+$("#quoteBtn").addEventListener("click", () => {
+  quoteIndex = (quoteIndex + 1 + Math.floor(Math.random() * (C.quotes.length - 1))) % C.quotes.length;
+  showQuote(quoteIndex);
+});
+if (navigator.share) {
+  const shareBtn = $("#shareBtn");
+  shareBtn.hidden = false;
+  shareBtn.addEventListener("click", () => {
+    navigator.share({ title: C.title, text: "Check out this study page." }).catch(() => {});
+  });
+}
+
+/* ---------- Story ---------- */
+
+function renderStory() {
+  $("#beats").replaceChildren(...C.beats.map(b =>
+    h("details", { class: "beat" },
+      h("summary", null, b.title, h("span", { class: "ref", text: b.ref })),
+      h("p", { text: b.text })
+    )
+  ));
+
+  $("#punch").replaceChildren(...C.punch.map(p =>
+    h("details", { class: "punch" },
+      h("summary", null, p.name, h("span", { class: "ref", text: p.ref })),
+      h("p", { text: p.text })
+    )
+  ));
+
+  $("#talk").replaceChildren(...C.talk.map((q, i) => {
+    const saved = h("p", { class: "saved", text: "" });
+    const ta = h("textarea", {
+      rows: 3, maxLength: 500, placeholder: "Your thoughts...", "aria-label": "Talk it out answer " + (i + 1),
+      oninput: e => {
+        state.talk[i] = e.target.value;
+        saveState();
+        saved.textContent = "Saved";
+        if (e.target.value.trim().length >= 20) award("talk" + i, 5);
+        refreshHeader();
+      }
+    });
+    ta.value = state.talk[i] || "";
+    return h("div", { class: "card" }, h("p", { class: "stmt", text: (i + 1) + ". " + q }), ta, saved);
+  }));
+}
+
+/* ---------- Think ---------- */
+
+function renderThinkSummary() {
+  const box = $("#thinkSummary");
+  if (!state.thinkChecked) { box.hidden = true; return; }
+  const matched = C.think.filter((t, i) => state.think[i] === t.answer).length;
+  box.hidden = false;
+  box.replaceChildren(
+    h("h3", { text: "You matched the lesson on " + matched + " of " + C.think.length }),
+    h("p", { class: "muted", text: matched === C.think.length
+      ? "Nice. Now explain one of these to a friend."
+      : "Different views are fine. The reasons below show the lesson's thinking." })
+  );
+}
+
+function renderThink() {
+  $("#thinkList").replaceChildren(...C.think.map((t, i) => {
+    const cur = state.think[i];
+    const kids = [
+      h("p", { class: "stmt", text: (i + 1) + ". " + t.text }),
+      h("div", { class: "seg" }, ["A", "NS", "D"].map(k =>
+        h("button", {
+          class: "seg-btn" + (cur === k ? " on" : ""),
+          type: "button",
+          "aria-pressed": String(cur === k),
+          text: LABEL[k],
+          onclick: () => { state.think[i] = k; saveState(); renderThink(); }
+        })
+      ))
+    ];
+    if (state.thinkChecked) {
+      kids.push(h("div", { class: "why" },
+        h("strong", { text: cur === t.answer ? "Same as the lesson." : "Different from the lesson view." }),
+        h("p", { text: "Lesson view: " + LABEL[t.answer] + ". " + t.why })
+      ));
+    }
+    return h("div", { class: "card" }, kids);
+  }));
+
+  const answered = C.think.filter((_, i) => state.think[i]).length;
+  $("#checkThink").disabled = answered < C.think.length;
+  renderThinkSummary();
+}
+
+$("#checkThink").addEventListener("click", () => {
+  state.thinkChecked = true;
+  saveState();
+  if (C.think.every((t, i) => state.think[i] === t.answer)) award("think", 10);
+  renderThink();
+});
+
+/* ---------- Challenges (hidden tips) ---------- */
+
+// Index of the strongest option for each challenge. Only that choice earns XP.
+const CHALLENGE_BEST = [1, 1, 1];
+
+function challengeCard(c, i) {
+  const s = state.challenges[i] || (state.challenges[i] = {});
+  const ready = () => s.choice !== undefined && (s.reason || "").trim().length >= 15;
+
+  const hintBtn = h("button", {
+    class: "btn",
+    type: "button",
+    text: s.hintOpen ? "Tip unlocked" : "Unlock my Bible tip",
+    disabled: s.hintOpen || !ready(),
+    onclick: () => {
+      s.hintOpen = true;
+      saveState();
+      if (s.choice === CHALLENGE_BEST[i]) award("challenge" + i, 15);
+      renderChallenges();
+    }
+  });
+
+  const reason = h("textarea", {
+    rows: 3, maxLength: 400, placeholder: "Why? Write at least 15 characters in your own words.", "aria-label": "Your reason",
+    oninput: e => {
+      s.reason = e.target.value;
+      saveState();
+      hintBtn.disabled = s.hintOpen || !ready();
+    }
+  });
+  reason.value = s.reason || "";
+
+  const hintArea = s.hintOpen
+    ? h("div", { class: "hint" },
+        h("strong", { text: "Bible tip" }),
+        h("p", { text: c.hint.text }),
+        h("cite", { text: c.hint.ref }),
+        h("p", { class: "ask", text: "Ask yourself: " + c.ask })
+      )
+    : h("p", { class: "locked", text: "Tip hidden. Pick an option and explain your reason to unlock it." });
+
+  return h("article", { class: "card challenge" },
+    h("span", { class: "tag", text: c.topic }),
+    h("h3", { text: (i + 1) + ". " + c.title }),
+    h("p", { class: "scenario", text: c.scenario }),
+    h("div", { class: "opts" }, c.options.map((o, j) =>
+      h("button", {
+        class: "opt" + (s.choice === j ? " on" : ""),
+        type: "button",
+        "aria-pressed": String(s.choice === j),
+        text: o,
+        onclick: () => { s.choice = j; saveState(); renderChallenges(); }
+      })
+    )),
+    reason,
+    hintBtn,
+    hintArea
+  );
+}
+
+function renderChallenges() {
+  $("#challengeList").replaceChildren(...C.challenges.map((c, i) => challengeCard(c, i)));
+  $("#challengeCount").textContent = unlockedCount() + " / " + C.challenges.length + " tips unlocked";
+  refreshHeader();
+}
+
+/* ---------- Study: quiz ---------- */
+
+let quiz = { order: [], pos: 0, score: 0, picked: null };
+
+function startQuiz() {
+  quiz = { order: shuffle(C.quiz.map((_, i) => i)), pos: 0, score: 0, picked: null };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = $("#quizBox");
+  const n = quiz.order.length;
+  if (quiz.pos >= n) {
+    box.replaceChildren(
+      h("h3", { text: "You scored " + quiz.score + " / " + n }),
+      h("p", { class: "muted", text: quiz.score === n ? "Perfect. You're ready for the discussion." : "Re-read the Story tab, then run it again." }),
+      h("button", { class: "btn", type: "button", text: "Try again", onclick: startQuiz })
+    );
+    return;
+  }
+  const q = C.quiz[quiz.order[quiz.pos]];
+  const opts = q.options.map((o, j) => {
+    let cls = "opt";
+    if (quiz.picked !== null) {
+      if (j === q.answer) cls += " ok";
+      else if (j === quiz.picked) cls += " bad";
+    }
+    return h("button", { class: cls, type: "button", text: o, disabled: quiz.picked !== null, onclick: () => answerQuiz(j) });
+  });
+  const kids = [
+    h("p", { class: "muted", text: "Question " + (quiz.pos + 1) + " of " + n }),
+    h("h3", { text: q.q }),
+    h("div", { class: "opts" }, opts)
+  ];
+  if (quiz.picked !== null) {
+    const right = quiz.picked === q.answer;
+    kids.push(
+      h("p", { class: "feedback " + (right ? "good" : "miss"), text: (right ? "Correct! " : "Not quite. ") + q.why }),
+      h("button", { class: "btn", type: "button", text: quiz.pos + 1 === n ? "See my score" : "Next question", onclick: nextQuiz })
+    );
+  }
+  box.replaceChildren(...kids);
+}
+
+function answerQuiz(j) {
+  const q = C.quiz[quiz.order[quiz.pos]];
+  quiz.picked = j;
+  if (j === q.answer) {
+    quiz.score++;
+    if (!state.quizFinished) award("quiz" + q.id, 5);
+  }
+  renderQuiz();
+}
+
+function nextQuiz() {
+  quiz.pos++;
+  quiz.picked = null;
+  if (quiz.pos >= quiz.order.length && !state.quizFinished) {
+    state.quizFinished = true;
+    saveState();
+    if (quiz.score === quiz.order.length) award("quizDone", 20);
+  }
+  renderQuiz();
+  refreshHeader();
+}
+
+/* ---------- Study: flashcards ---------- */
+
+let fc = { order: C.cards.map((_, i) => i), pos: 0 };
+
+function renderCard() {
+  const c = C.cards[fc.order[fc.pos]];
+  const el = $("#flash");
+  el.classList.remove("flipped");
+  $(".front", el).textContent = c.front;
+  $(".back", el).textContent = c.back;
+  $("#cardCount").textContent = (fc.pos + 1) + " / " + C.cards.length;
+}
+
+function flipCard() { $("#flash").classList.toggle("flipped"); }
+$("#flash").addEventListener("click", flipCard);
+$("#flash").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
+});
+$("#prevCard").addEventListener("click", () => { fc.pos = (fc.pos - 1 + C.cards.length) % C.cards.length; renderCard(); });
+$("#nextCard").addEventListener("click", () => { fc.pos = (fc.pos + 1) % C.cards.length; renderCard(); });
+$("#shuffleCards").addEventListener("click", () => { fc.order = shuffle(fc.order); fc.pos = 0; renderCard(); });
+
+/* ---------- Journal ---------- */
+
+function answeredChallenges() {
+  return C.challenges
+    .map((c, i) => ({ c, i, s: state.challenges[i] || {} }))
+    .filter(x => (x.s.reason || "").trim().length > 0);
+}
+
+function renderJournal() {
+  $("#planList").replaceChildren(...C.plan.map((p, i) => {
+    const ta = h("textarea", {
+      rows: 2, maxLength: 300, placeholder: "Your answer...", "aria-label": p.day + " reflection",
+      oninput: e => {
+        state.plan[i] = e.target.value;
+        saveState();
+        if (planDone(i)) award("plan" + i, 5);
+        refreshHeader();
+      }
+    });
+    ta.value = state.plan[i] || "";
+    return h("div", { class: "card plan-item" }, h("strong", { text: p.day + " · " + p.text }), ta);
+  }));
+
+  const answers = answeredChallenges();
+  const talkAnswers = C.talk.map((q, i) => ({ q, a: (state.talk[i] || "").trim() })).filter(x => x.a);
+  const list = [
+    ...answers.map(x => h("div", { class: "card" },
+      h("h4", { text: x.c.title }),
+      h("p", { class: "muted", text: x.s.choice !== undefined ? "My pick: " + x.c.options[x.s.choice] : "No pick yet" }),
+      h("p", { text: x.s.reason })
+    )),
+    ...talkAnswers.map(x => h("div", { class: "card" },
+      h("h4", { text: "Talk it out" }),
+      h("p", { class: "muted", text: x.q }),
+      h("p", { text: x.a })
+    ))
+  ];
+  $("#answerList").replaceChildren(...(list.length ? list : [h("p", { class: "muted", text: "Nothing yet. Your answers show up here." })]));
+
+  const sel = $("#posterSource");
+  const current = sel.value;
+  sel.replaceChildren(
+    h("option", { value: "", text: "Write my own" }),
+    ...answers.map(x => h("option", { value: x.s.reason, text: x.c.title }))
+  );
+  if ([...sel.options].some(o => o.value === current)) sel.value = current;
+}
+
+$("#posterSource").addEventListener("change", e => {
+  if (e.target.value) $("#posterText").value = e.target.value;
+});
+
+function wrapText(g, text, x, y, maxW, lh, maxLines) {
+  const words = text.split(/\s+/);
+  let line = "";
+  let lines = [];
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (g.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "...";
+  }
+  lines.forEach((l, i) => g.fillText(l, x, y + i * lh));
+  return y + lines.length * lh;
+}
+
+function makePoster(text) {
+  const c = $("#posterCanvas");
+  const g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  drawPosterScene(g, W, H, C.poster.scene);
+
+  g.textAlign = "center";
+  g.fillStyle = "#ffffff";
+  g.font = "bold 96px system-ui, sans-serif";
+  g.fillText(C.poster.heading, W / 2, 220);
+  g.fillStyle = "#ffd166";
+  g.font = "600 42px system-ui, sans-serif";
+  g.fillText(C.poster.lessonLine, W / 2, 300);
+
+  g.fillStyle = "#ffffff";
+  g.font = "500 56px system-ui, sans-serif";
+  wrapText(g, "\u201C" + text + "\u201D", W / 2, 470, 880, 76, 8);
+
+  g.fillStyle = "#ffd166";
+  g.font = "600 40px system-ui, sans-serif";
+  g.fillText(C.poster.verse, W / 2, 1230);
+  g.fillStyle = "#ffffff";
+  g.font = "30px system-ui, sans-serif";
+  g.fillText(C.poster.footer, W / 2, 1290);
+
+  $("#posterWrap").hidden = false;
+  $("#posterDownload").href = c.toDataURL("image/png");
+}
+
+$("#makePoster").addEventListener("click", () => {
+  const text = $("#posterText").value.trim() || DEFAULT_POSTER;
+  makePoster(text);
+});
+
+/* ---------- Export and reset ---------- */
+
+function journalText() {
+  const name = state.student.name.trim();
+  const group = state.student.group.trim();
+  const lines = [
+    "Student: " + name,
+    "Group: " + (group || "-"),
+    "Lesson: " + C.poster.lessonLine + " (" + C.date + ")",
+    "",
+    "Challenges:"
+  ];
+  answeredChallenges().forEach(x => {
+    const pick = x.s.choice !== undefined ? x.c.options[x.s.choice] : "no pick";
+    lines.push("- " + x.c.title + " | " + pick + " | " + x.s.reason.trim());
+  });
+  lines.push("", "Talk it out:");
+  C.talk.forEach((q, i) => {
+    const a = (state.talk[i] || "").trim();
+    if (a) lines.push("- " + q, "  " + a);
+  });
+  lines.push("", "Week plan:");
+  C.plan.forEach((p, i) => {
+    const a = (state.plan[i] || "").trim();
+    if (a) lines.push("- " + p.day + ": " + a);
+  });
+  return lines.join("\n");
+}
+
+$("#showNotes").addEventListener("click", () => {
+  if (!state.student.name.trim()) {
+    toast("Add your name first");
+    $("#studentName").focus();
+    return;
+  }
+  const box = $("#notesOut");
+  box.value = journalText();
+  box.hidden = false;
+  $("#copyNotes").hidden = false;
+  box.focus();
+  box.select();
+});
+
+$("#copyNotes").addEventListener("click", () => {
+  const box = $("#notesOut");
+  box.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(box.value).then(() => toast("Copied"), () => toast("Press Ctrl+C to copy"));
+  } else {
+    toast("Press Ctrl+C to copy");
+  }
+});
+
+$("#resetAll").addEventListener("click", () => {
+  if (!confirm("Reset all your name, XP, answers, notes and progress?")) return;
+  // Reset keeps half of the XP from the first attempt and blocks re-earning the same items.
+  const firstAttemptXp = state.firstAttemptXp !== undefined ? state.firstAttemptXp : state.xp;
+  const earnedLog = state.xpLog;
+  state = defaultState();
+  state.firstAttemptXp = firstAttemptXp;
+  state.xp = Math.floor(firstAttemptXp / 2);
+  state.xpLog = earnedLog;
+  saveState();
+  $("#notesOut").hidden = true;
+  $("#copyNotes").hidden = true;
+  $("#posterWrap").hidden = true;
+  syncIdentity();
+  renderAll();
+  toast("Progress reset");
+});
+
+/* ---------- Init ---------- */
+
+function renderAll() {
+  renderStory();
+  renderThink();
+  renderChallenges();
+  startQuiz();
+  renderCard();
+  renderJournal();
+  refreshHeader();
+}
+
+syncIdentity();
+showQuote(quoteIndex);
+renderAll();
+
+/* ---------- Animated starfield ---------- */
+
+const canvas = $("#stars");
+const ctx = canvas.getContext("2d");
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stars = [];
+
+function sizeStars() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const count = Math.min(160, Math.round(canvas.width * canvas.height / 9000));
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.4 + 0.2,
+    s: Math.random() * 0.02 + 0.005,
+    p: Math.random() * Math.PI * 2
+  }));
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ffffff";
+  for (const s of stars) {
+    ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t / 1000 * s.s * 40 + s.p));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (!reduceMotion) requestAnimationFrame(drawStars);
+}
+
+sizeStars();
+window.addEventListener("resize", sizeStars);
+requestAnimationFrame(drawStars);
+
+})();
+</script>
+<script src="poster-scenes.js"></script>
+</body>
+</html>
